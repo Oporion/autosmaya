@@ -14,6 +14,7 @@ Lighthouse 13.9.1, Handy-Einstellung, 28.12.2026, je ein Lauf, neue Startseite v
 | CLS | 0 | 0 | 0 | 0 | 0,017 | **0** |
 | Übertragen | 1.806 KB | **400 KB** | 1.541 KB | **464 KB** | 1.433 KB | **432 KB** |
 
+- **Nachtrag, bewegte Startseite:** drei Läufe mit 97, 100 und 99 Punkten, LCP 2,4 s (erster Lauf), dann 1,5 s, 390 KB. Fahrzeugseite 99 Punkte, Barrierefreiheit 100.
 - SEO stand schon vorher auf 100, obwohl jede Seite den Titel der Startseite trug. Die Note prüft das nicht.
 - Der erste Lauf der Startseite lag bei 2,5 s LCP, weil das Bild noch verkleinert werden musste. Danach 1,3 bis 1,4 s.
 - TBT ist bei Liste (+20 ms) und Fahrzeug (+30 ms) etwas höher, weil die Seite sofort Inhalte zeigt und danach aktiviert wird. Unter 200 ms gilt als gut; die Fahrzeugseite liegt genau auf der Grenze, ein früherer Lauf ergab 90 ms.
