@@ -40,7 +40,7 @@ export function Stage({ cars, children }: { cars: StageCar[]; children: React.Re
           <span className="wort" key={car.href} style={{ '--n': Math.max(4, car.model.length) } as React.CSSProperties} aria-hidden>{[...car.model].map((c, i) => <i key={i} style={{ '--i': i } as React.CSSProperties}>{c === ' ' ? '\u00a0' : c}</i>)}</span>
           {cars.map((c, i) => (i === now || i === before || (ready && i === next)) && (
             <div key={c.href} className="dia" data-lage={i === now ? 'vorn' : i === before ? 'hinten' : 'bereit'} data-blick={c.cut?.blick ?? 'links'}>
-              {c.cut ? <div className="wagen"><Image src={c.cut.src} width={c.cut.width} height={c.cut.height} alt={i === now ? c.title : ''} quality={70} sizes="(min-width: 900px) 56vw, 98vw" {...(i === 0 ? { preload: true, fetchPriority: 'high' as const } : {})} /><i className="scheinwerfer" style={{ left: `${c.cut.licht[0]}%`, top: `${c.cut.licht[1]}%` }} aria-hidden /></div>
+              {c.cut ? <div className="wagen" style={{ '--form': (c.cut.width / c.cut.height).toFixed(2) } as React.CSSProperties}><Image src={c.cut.src} width={c.cut.width} height={c.cut.height} alt={i === now ? c.title : ''} quality={70} sizes="(min-width: 900px) 56vw, 98vw" {...(i === 0 ? { preload: true, fetchPriority: 'high' as const } : {})} /><i className="scheinwerfer" style={{ left: `${c.cut.licht[0]}%`, top: `${c.cut.licht[1]}%` }} aria-hidden /></div>
                 : <div className="wagen foto"><CarImage src={c.photo} alt={i === now ? c.title : ''} priority={i === 0} sizes="(min-width: 900px) 56vw, 98vw" /></div>}
             </div>))}
         </div>
