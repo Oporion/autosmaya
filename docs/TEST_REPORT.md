@@ -1,6 +1,6 @@
 # Tests
 
-Stand 28.12.2026, automatische Tests gegen eine lokale Attrappe von Supabase mit Testdaten. Zusätzlich wurde die neue Fassung lokal mit dem echten Fahrzeugbestand gebaut und angesehen, rein lesend.
+Stand 28.12.2026, automatische Tests gegen eine lokale Attrappe von Supabase mit Testdaten. Zusätzlich wurde die neue Fassung lokal mit dem echten Fahrzeugbestand gebaut und angesehen, rein lesend. Auf der Vercel-Vorschau liefen danach zwei markierte Testanfragen (eine mit Foto) gegen die echte Datenbank; die Einträge sind wieder gelöscht.
 
 | Prüfung | Ergebnis |
 |---|---|

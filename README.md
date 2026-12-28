@@ -40,12 +40,15 @@ Tests: [docs/TEST_REPORT.md](docs/TEST_REPORT.md). Aufbau und Umgebungsvariablen
 
 ## Datenbank
 
-Für Ankauffotos, Ergebnisfeld und Auswertung fehlt der Datenbank noch eine Ergänzung:
+Eingespielt am 28.12.2026: `20261228120000_anfragen_und_auswertung.sql`, `20261228130000_nur_freigegebene_konten.sql` und die Funktion `website`.
 
-1. In Supabase eine Sicherung anlegen.
-2. Den Inhalt von `supabase/migrations/20261228120000_anfragen_und_auswertung.sql` im SQL-Editor ausführen. Die Datei ergänzt nur und darf mehrfach laufen.
-3. In Vercel `SUPABASE_SERVICE_ROLE_KEY` mit dem Secret key (`sb_secret_…`) eintragen und neu bereitstellen.
-4. Über die Website eine Testanfrage mit Foto stellen und in der Verwaltung öffnen.
+**Schreibzugriff ohne Secret key:** Der Server weist sich mit dem kurzlebigen Vercel-Token bei `supabase/functions/website` aus. Die Funktion nimmt nur dieses Vercel-Projekt an und erlaubt nur Anfragen, Zähler und Upload-Adressen für Ankauffotos. Wird das Projekt in ein anderes Team verschoben, müssen Team und Projekt-ID dort angepasst werden.
+
+**Konto für die Verwaltung:** in Supabase unter Authentication → Users anlegen, dann im SQL-Editor freigeben:
+
+```sql
+update auth.users set raw_app_meta_data = raw_app_meta_data || '{"role":"admin"}' where email = '…';
+```
 
 **Nicht `supabase db push` verwenden.** Ältere Migrationen löschen Tabellen und legen Beispielfahrzeuge an. Die mobile.de-Funktion ebenfalls nicht aus diesem Repository bereitstellen, siehe `supabase/functions/mobile-de-sync/ACHTUNG.md`.
 

@@ -2,8 +2,8 @@
 
 | # | Punkt | Wer | Blockiert |
 |---|---|---|---|
-| 1 | `SUPABASE_SERVICE_ROLE_KEY` in Vercel eintragen | Technik | **Formulare** |
-| 2 | Migration `20261228120000_anfragen_und_auswertung.sql` einspielen, vorher sichern | Technik, mit Freigabe | **Formulare**, Fotos, Auswertung |
+| 1 | Konto für die Verwaltung anlegen und freigeben, siehe README | Inhaber, Technik | **Anfragen lesen, Autos pflegen** |
+| 2 | erledigt am 28.12.2026: Datenbank erweitert, Formulare auf der Vorschau mit Foto getestet | – | – |
 | 3 | Telefonnummern, Öffnungszeiten, Firmenname bestätigen (`lib/business.ts`) | Inhaber | Livegang |
 | 4 | Umsatzsteuer-ID oder Wirtschafts-ID im Impressum, falls vorhanden | Inhaber | Livegang |
 | 5 | Impressum, Datenschutz, AGB prüfen lassen, besonders Haftung und Gewährleistung | Anwalt | Livegang |

@@ -26,7 +26,7 @@ mobile.de ──Import von Hand──▶ Verwaltung (/admin) ──▶ Supabase 
 - **Bestand höchstens fünf Minuten alt**, nach dem Speichern sofort aktuell.
 - **Datenbankausfall:** Die letzte gute Fassung bleibt sichtbar. Ist gar nichts zwischengespeichert, erscheint ein ehrlicher Hinweis mit Telefonnummer. Fahrzeugseiten melden dann einen Serverfehler und nie „gelöscht“. Beides getestet.
 - **Feste Spaltenliste:** Kommt später ein Einkaufspreis in die Tabelle, wird er nicht veröffentlicht.
-- **Anfragen schreibt nur der Server.** Ohne Dienstschlüssel oder bei einem Fehler zeigt das Formular WhatsApp und Telefon, nie einen falschen Erfolg.
+- **Anfragen schreibt nur der Server.** Auf Vercel über die Supabase-Funktion `website`, ohne kopierten Schlüssel. Bei einem Fehler zeigt das Formular WhatsApp und Telefon, nie einen falschen Erfolg.
 - **mobile.de:** bleibt der bestehende Import. Automatischer Abgleich ist möglich, sobald die laufende Funktion im Repository liegt. Fremde Inserate werden nicht ausgelesen.
 - **Erweiterbar:** API und OpenAPI-Beschreibung erlauben später CRM, weitere Portale oder einen MCP-Server, ohne die Website umzubauen.
 
@@ -34,7 +34,7 @@ mobile.de ──Import von Hand──▶ Verwaltung (/admin) ──▶ Supabase 
 
 | Name | Pflicht | Zweck |
 |---|---|---|
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | vorhanden | öffentlicher Datenzugriff |
-| `SUPABASE_SERVICE_ROLE_KEY` | **ja, für Formulare** | nur auf dem Server, nie ins Repository |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | vorhanden | öffentlicher Datenzugriff, neuer Schlüssel `sb_publishable_…` |
+| `SUPABASE_SERVICE_ROLE_KEY` | nein | nur außerhalb von Vercel nötig; auf Vercel ersetzt ihn die Funktion `website` |
 | `NEXT_PUBLIC_SITE_URL` | nein | Standard `https://www.autosmaya.de` |
 | `RESEND_API_KEY`, `LEAD_EMAIL_FROM`, `LEAD_EMAIL_TO` | nein | E-Mail bei neuer Anfrage |

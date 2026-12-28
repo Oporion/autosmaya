@@ -8,7 +8,8 @@
 | Formulare | Prüfung auf dem Server, nur eigene Herkunft, Honigtopf, höchstens 5 Anfragen in 10 Minuten je Adresse |
 | Fotos | privater Speicher, nur JPEG bis 5 MB, einmalige Upload-Adressen, im Browser verkleinert (entfernt Standortdaten), beim Löschen der Anfrage mit gelöscht |
 | Datenbank | neue Tabellen mit Zugriffsregeln: Fremde können weder lesen noch schreiben (an Postgres 16 geprüft) |
-| Verwaltung | Weiterleitung zur Anmeldung ohne Sitzung |
+| Verwaltung | Weiterleitung zur Anmeldung ohne Sitzung. Datenbank, Fotos und Verwaltung nur für freigegebene Konten (`app_metadata.role = admin`) |
+| Schreibzugriff | Vercel-Token statt gespeichertem Secret key, drei erlaubte Wege |
 | Datenabfluss | feste Spaltenliste, JSON-LD und Markdown maskieren Freitext |
 | Abhängigkeiten | 22 bekannte Schwachstellen vorher, 0 jetzt |
 
@@ -20,7 +21,7 @@
 
 ## Vor dem Livegang im Supabase-Projekt prüfen
 
-1. Selbstregistrierung ist abgeschaltet und es gibt nur die gewünschten Konten.
+1. Nur gewünschte Konten sind freigegeben. Die Selbstregistrierung wird nicht gebraucht und kann aus bleiben.
 2. Zwei-Faktor-Anmeldung für das Supabase- und Vercel-Konto.
 3. Zugriffsregeln der bestehenden Tabellen und Speicher.
 4. Die laufende mobile.de-Funktion prüft, ob der Aufrufer angemeldet ist.

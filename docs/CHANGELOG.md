@@ -1,5 +1,9 @@
 # Änderungen
 
+## 28.12.2026: Datenbank eingerichtet
+
+Tabellen für Anfragen und Zähler, privater Speicher für Ankauffotos, Funktion `website`. Verwaltung nur noch für freigegebene Konten. Auf der Vercel-Vorschau getestet: Ankaufanfrage mit Foto, Probefahrt, Zähler, echte Fahrzeugfotos.
+
 ## 28.12.2026: Vorbereitung auf die neuen Supabase-Schlüssel
 
 `sb_publishable_…` und `sb_secret_…` funktionieren jetzt neben den alten Schlüsseln, die Supabase Anfang 2027 abschaltet. Die Datenbank-Erweiterung gibt ihre Tabellen ausdrücklich frei, weil Supabase das seit Oktober 2026 nicht mehr von selbst tut.
