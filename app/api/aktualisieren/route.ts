@@ -1,5 +1,7 @@
 import { revalidateTag } from 'next/cache';
+import { after } from 'next/server';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/env.ts';
+import { reportChanges } from '@/lib/indexnow.ts';
 import { STOCK_TAG } from '@/lib/stock.ts';
 
 /** Ruft die Verwaltung nach jeder Änderung auf: neue Preise und Verkäufe sind damit sofort sichtbar. */
@@ -10,5 +12,6 @@ export async function POST(req: Request) {
   if (!user?.ok) return new Response(null, { status: 401 });
   if ((await user.json())?.app_metadata?.role !== 'admin') return new Response(null, { status: 403 });
   revalidateTag(STOCK_TAG, { expire: 0 });
+  after(() => reportChanges());
   return Response.json({ ok: true });
 }

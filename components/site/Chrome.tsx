@@ -8,7 +8,7 @@ export function Header() {
   return (
     <header className="kopf">
       <div className="kopf-zeile rand">
-        <Link href="/" className="logo" aria-label="Autosmaya, zur Startseite"><img src="/marke/logo-kurz-hell.svg" width={231} height={24} alt="" /></Link>
+        <Link href="/" className="logo" aria-label="Autosmaya, zur Startseite"><img src="/marke/logo-kurz-hell.svg" width={231} height={24} alt="" /><img className="logo-nacht" src="/marke/logo-kurz-dunkel.svg" width={231} height={24} alt="" /></Link>
         <nav className="kopf-nav" aria-label="Hauptnavigation">
           <NavLink href="/fahrzeuge">Fahrzeuge</NavLink><NavLink href="/fahrzeugankauf">Auto verkaufen</NavLink>
           <span className="nur-breit"><NavLink href="/service">Service</NavLink><NavLink href="/kontakt">Kontakt</NavLink></span><SavedLink />
@@ -30,13 +30,13 @@ export function Footer() {
   return (
     <footer className="fuss">
       <div className="rand fuss-raster">
-        <img src="/marke/logo-dunkel.svg" width={285} height={32} alt="Autosmaya Automobilhandel" loading="lazy" />
         <address>{address}<br /><a href={`tel:${business.mobile.e164}`} data-ereignis="anruf">{business.mobile.display}</a><br /><a href={`tel:${business.landline.e164}`} data-ereignis="anruf">{business.landline.display}</a><br /><a href={`mailto:${business.email}`} data-ereignis="email">{business.email}</a></address>
         <p>{hoursText.map((h) => <span key={h}>{h}<br /></span>)}</p>
         <nav aria-label="Weitere Seiten"><Link href="/fahrzeuge">Fahrzeuge</Link><Link href="/fahrzeugankauf">Auto verkaufen</Link><Link href="/service">Service</Link><Link href="/haeufige-fragen">Häufige Fragen</Link><Link href="/galerie">Galerie</Link></nav>
         <nav aria-label="Soziale Netzwerke">{business.social.map((s) => <a key={s.url} href={s.url} rel="noopener" target="_blank">{s.name}</a>)}</nav>
         <nav aria-label="Rechtliches"><Link href="/impressum">Impressum</Link><Link href="/datenschutz">Datenschutz</Link><Link href="/agb">AGB</Link></nav>
       </div>
+      <div className="rand fuss-marke"><img src="/marke/logo-dunkel.svg" width={1003} height={112} alt="Autosmaya Automobilhandel" loading="lazy" /></div>
     </footer>
   );
 }

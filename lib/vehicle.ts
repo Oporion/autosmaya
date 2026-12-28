@@ -143,6 +143,17 @@ export function toVehicle(raw: RawCar): Vehicle {
 export const keyFacts = (v: Vehicle) =>
   [String(v.year), formatKm(v.mileage), v.fuel, v.gearbox, v.ps ? `${v.ps} PS` : undefined].filter((x): x is string => Boolean(x));
 
+/** Der Bestand in einem Satz, aus echten Daten gerechnet. Für Besucher, Suchmaschinen und KI-Antworten. */
+export function stockSummary(cars: Vehicle[]): string {
+  if (!cars.length) return 'Zurzeit ist kein Fahrzeug eingestellt.';
+  const prices = cars.map((v) => v.price); const [lo, hi] = [Math.min(...prices), Math.max(...prices)];
+  return cars.length === 1 ? `1 Gebrauchtwagen ist gerade verfügbar, für ${formatPrice(lo)}.`
+    : `${cars.length} Gebrauchtwagen sind gerade verfügbar, ${lo === hi ? `für je ${formatPrice(lo)}` : `von ${formatPrice(lo)} bis ${formatPrice(hi)}`}.`;
+}
+/** Ein Fahrzeug in einem Satz. */
+export const carSentence = (v: Vehicle, place: string): string =>
+  `${v.title}, Erstzulassung ${v.year}, ${formatKm(v.mileage)}${v.fuel ? `, ${v.fuel}` : ''}${v.gearbox ? `, ${v.gearbox}` : ''}${v.ps ? `, ${v.kw} kW (${v.ps} PS)` : ''}: ${v.status === 'sold' ? 'verkauft' : `für ${formatPrice(v.price)} bei ${place}`}.`;
+
 const DAY = 86_400_000;
 export const isNew = (v: Vehicle, now = Date.now()) => v.status === 'available' && now - Date.parse(v.createdAt) < 7 * DAY;
 /** Verkaufte Fahrzeuge bleiben erreichbar, verschwinden nach 30 Tagen aber aus dem Suchindex. */

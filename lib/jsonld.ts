@@ -1,5 +1,6 @@
-import type { AutoDealer, BreadcrumbList, ItemList, WithContext, Graph, Thing } from 'schema-dts';
+import type { AutoDealer, BreadcrumbList, FAQPage, ItemList, WithContext, Graph, Thing } from 'schema-dts';
 import { business, SITE_URL } from './business.ts';
+import { services, type Faq } from './content.ts';
 import type { Vehicle } from './vehicle.ts';
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] as const;
@@ -11,6 +12,8 @@ export const dealer = (): AutoDealer => ({
   telephone: business.mobile.e164, email: business.email,
   address: { '@type': 'PostalAddress', streetAddress: business.street, postalCode: business.postalCode, addressLocality: business.city, addressRegion: business.region, addressCountry: 'DE' },
   openingHoursSpecification: business.hours.map((h) => ({ '@type': 'OpeningHoursSpecification' as const, dayOfWeek: h.days.map((d) => DAYS[d - 1]), opens: h.opens, closes: h.closes })),
+  hasMap: business.mapsUrl, currenciesAccepted: 'EUR', paymentAccepted: 'Überweisung, Barzahlung', areaServed: { '@type': 'City', name: business.city },
+  makesOffer: ['Gebrauchtwagenverkauf', 'Fahrzeugankauf', ...services.map((s) => s.title)].map((name) => ({ '@type': 'Offer' as const, itemOffered: { '@type': 'Service' as const, name } })),
   sameAs: business.social.map((s) => s.url),
 });
 
@@ -20,6 +23,12 @@ export const siteGraph = (): Graph => ({
     '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: business.name, inLanguage: 'de-DE', publisher: { '@id': dealerId },
     potentialAction: { '@type': 'SearchAction', target: `${SITE_URL}/fahrzeuge?q={search_term_string}`, 'query-input': 'required name=search_term_string' } as never,
   }],
+});
+
+/** Fragen und Antworten, wortgleich mit der Seite. Google zeigt dafür keine eigene Darstellung mehr; hilft Maschinen beim Zuordnen. */
+export const faqPage = (items: Faq[]): WithContext<FAQPage> => ({
+  '@context': 'https://schema.org', '@type': 'FAQPage', about: { '@id': dealerId },
+  mainEntity: items.map((f) => ({ '@type': 'Question', name: f.question, url: `${SITE_URL}/haeufige-fragen#${f.id}`, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
 });
 
 export const breadcrumbs = (items: [string, string][]): WithContext<BreadcrumbList> => ({

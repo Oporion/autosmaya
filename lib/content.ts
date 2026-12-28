@@ -34,3 +34,10 @@ export const services = [
   { id: 'finanzierung', title: 'Finanzierung', text: 'Wir vermitteln Finanzierungen über Partner. Über Zusage und Bedingungen entscheidet der Kreditgeber.', note: CREDIT_WARNING },
   { id: 'zulassung', title: 'Zulassung', text: 'Auf Wunsch melden wir das Fahrzeug für Sie an. Kosten und Unterlagen nennen wir vorab.' },
 ] as const;
+
+/** Ablauf beim Ankauf. Steht auf der Startseite und der Ankaufseite. */
+export const sellSteps = [
+  { title: 'Daten und Fotos schicken', text: 'Marke, Modell, Kilometerstand und ein paar Fotos. Wir sehen uns alles an und melden uns mit einer ersten Einschätzung.' },
+  { title: 'Mit dem Auto vorbeikommen', text: 'Passt die Richtung, machen wir einen Termin und sehen uns das Auto zusammen an.' },
+  { title: 'Angebot bekommen', text: 'Nach der Besichtigung machen wir Ihnen ein verbindliches Angebot. Auch, wenn Sie bei uns kein Auto kaufen.' },
+] as const;

@@ -1,12 +1,12 @@
 import Link from 'next/link';
 import { ViewTransition } from 'react';
 import { formatPrice, isNew, keyFacts, type Vehicle } from '@/lib/vehicle.ts';
-import { CarImage } from './CarImage.tsx';
+import { CardPhotos } from './CardPhotos.tsx';
 import { SaveButton } from './client.tsx';
 
-export function VehicleCard({ v, priority, shared = true }: { v: Vehicle; priority?: boolean; shared?: boolean }) {
+export function VehicleCard({ v, priority, shared = true, sizes = '(min-width: 1200px) 30vw, (min-width: 720px) 45vw, 92vw' }: { v: Vehicle; priority?: boolean; shared?: boolean; sizes?: string }) {
   const short = v.id.slice(0, 8); const [year, km, ...rest] = keyFacts(v);
-  const image = <div className="bild"><CarImage src={v.images[0]} alt="" priority={priority} sizes="(min-width: 1200px) 25vw, (min-width: 720px) 45vw, 92vw" /></div>;
+  const image = <CardPhotos images={v.images} priority={priority} sizes={sizes} />;
   return (
     <article className="karte">
       <Link href={v.path} className="karte-link">

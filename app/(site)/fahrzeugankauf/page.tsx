@@ -3,7 +3,7 @@ import { FaqList } from '@/components/site/Faq.tsx';
 import { InquiryForm } from '@/components/site/InquiryForm.tsx';
 import { JsonLd } from '@/components/site/JsonLd.tsx';
 import { business, whatsappUrl } from '@/lib/business.ts';
-import { faqs } from '@/lib/content.ts';
+import { faqs, sellSteps } from '@/lib/content.ts';
 import { breadcrumbs } from '@/lib/jsonld.ts';
 import { pageMeta } from '@/lib/meta.ts';
 
@@ -17,7 +17,7 @@ export default async function Page({ searchParams }: Props) {
       <h1>Auto verkaufen in Dortmund</h1>
       <div className="mit-rand">
         <InquiryForm kinds={['ankauf']} submit="Auto anbieten" defaults={{ auto_marke: s('marke'), auto_modell: s('modell'), auto_km: s('km') }} />
-        <aside><h2>So geht es weiter</h2><ol className="schritte"><li>Wir sehen uns Ihre Angaben an und melden uns mit einer ersten Einschätzung.</li><li>Passt die Richtung, kommen Sie mit dem Auto vorbei.</li><li>Nach der Besichtigung machen wir Ihnen ein verbindliches Angebot.</li></ol>
+        <aside><h2>So geht es weiter</h2><ol className="schritte">{sellSteps.map((s) => <li key={s.title}><strong>{s.title}.</strong> {s.text}</li>)}</ol>
           <p>Lieber direkt sprechen?<br /><a href={`tel:${business.mobile.e164}`} data-ereignis="anruf">{business.mobile.display}</a> oder <a href={whatsappUrl('Hallo, ich möchte mein Auto verkaufen: ')} target="_blank" rel="noopener" data-ereignis="whatsapp">WhatsApp</a></p></aside>
       </div>
       <section className="abschnitt zweispaltig"><h2>Fragen zum Verkauf</h2><FaqList items={faqs.filter((f) => f.topic === 'verkaufen' || f.id === 'inzahlungnahme')} /></section>

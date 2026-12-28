@@ -113,3 +113,17 @@ test('Verwaltung: Schutz, Anmeldung, Anfrage bearbeiten, Auswertung', async ({ p
   await expect.poll(async () => (await state()).inquiries.find((i) => i.name === 'Admin-Test')?.outcome).toBe('termin');
   await page.getByRole('button', { name: 'Auswertung' }).click(); await expect(page.getByRole('heading', { name: 'Ergebnis der Anfragen' })).toBeVisible();
 });
+
+test('Bühne: wechselt per Klick, hält auf Wunsch an und läuft bei „Bewegung reduzieren“ nicht von allein', async ({ page }) => {
+  await page.goto('/'); const pick = page.getByRole('list', { name: 'Fahrzeug auswählen' }).getByRole('button'); const sign = page.locator('.buehne-schild');
+  const first = await sign.getAttribute('href'); await pick.nth(1).click(); await expect(pick.nth(1)).toHaveAttribute('aria-pressed', 'true'); await expect(sign).not.toHaveAttribute('href', first!);
+  await page.getByRole('button', { name: 'Wechsel anhalten' }).click(); await expect(page.getByRole('button', { name: 'Wechsel fortsetzen' })).toBeVisible();
+  await page.emulateMedia({ reducedMotion: 'reduce' }); await page.reload(); await page.waitForTimeout(2000);
+  expect(await page.locator('.takt i').evaluate((e) => getComputedStyle(e).animationName)).toBe('none');
+});
+
+test('Vorschaubild und Fragen sind für Suchmaschinen ausgezeichnet', async ({ request, baseURL }) => {
+  const home = await (await request.get('/')).text(); const image = home.match(/property="og:image" content="([^"]+)"/)?.[1]; expect(image).toContain('/marke/teilen.png');
+  expect((await request.get(image!.replace(/^https?:\/\/[^/]+/, baseURL!))).status()).toBe(200);
+  expect(await (await request.get('/haeufige-fragen')).text()).toContain('"FAQPage"');
+});
