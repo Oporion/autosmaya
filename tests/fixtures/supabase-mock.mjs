@@ -61,6 +61,8 @@ createServer(async (req, res) => {
     if (req.method === 'POST') return json(200, { url: `${url.pathname.replace('/storage/v1', '')}?token=test` });
     state.uploads.push({ path: url.pathname, bytes: raw.length, type: req.headers['content-type'] }); return json(200, { Key: url.pathname });
   }
+  // Wie bei Supabase: neue Schlüssel sind keine JWTs und werden als Bearer abgelehnt.
+  if (/^\/(rest|storage)\//.test(url.pathname) && /^Bearer sb_/.test(req.headers.authorization ?? '')) return json(401, { message: 'Invalid JWT' });
   if (url.pathname === '/auth/v1/user') return /^Bearer (test-admin|\S+\.\S+\.sig)$/.test(req.headers.authorization ?? '') ? json(200, { id: 'admin' }) : json(401, { message: 'unauthorized' });
   return json(url.pathname.startsWith('/rest/') ? 200 : 404, []);
 }).listen(PORT, '127.0.0.1', () => console.log(`Supabase-Mock auf http://127.0.0.1:${PORT}`));

@@ -24,6 +24,10 @@ do $$ begin
   end if;
 end $$;
 -- Kein INSERT für anon: Anfragen schreibt nur der Server mit Dienstschlüssel.
+-- Supabase gibt neue Tabellen seit Oktober 2026 nicht mehr von selbst frei, deshalb ausdrücklich:
+revoke all on public.inquiries from anon, authenticated;
+grant select, update, delete on public.inquiries to authenticated;
+grant all on public.inquiries to service_role;
 
 create table if not exists public.event_counts (
   day date not null default (now() at time zone 'Europe/Berlin')::date,
@@ -37,6 +41,10 @@ do $$ begin
     create policy "Verwaltung liest Zähler" on public.event_counts for select to authenticated using (true);
   end if;
 end $$;
+
+revoke all on public.event_counts from anon, authenticated;
+grant select on public.event_counts to authenticated;
+grant all on public.event_counts to service_role;
 
 create or replace function public.track_event(p_name text, p_car text, p_source text) returns void
 language sql security invoker set search_path = '' as $$

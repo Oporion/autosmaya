@@ -1,5 +1,9 @@
 # Änderungen
 
+## 28.12.2026: Vorbereitung auf die neuen Supabase-Schlüssel
+
+`sb_publishable_…` und `sb_secret_…` funktionieren jetzt neben den alten Schlüsseln, die Supabase Anfang 2027 abschaltet. Die Datenbank-Erweiterung gibt ihre Tabellen ausdrücklich frei, weil Supabase das seit Oktober 2026 nicht mehr von selbst tut.
+
 ## 28.12.2026: Ruhigere, hellere Gestaltung
 
 Weißer Kopf und Startbereich, mehr Abstand, leichtere Überschriften, runde Ecken, ein flacher Goldton statt Verlauf. Das goldene Ankauf-Band ist jetzt eine dunkle Fläche. Im Startbereich steht das zweite Fahrzeugfoto, weil das erste oft eine Werbemontage mit Text ist.

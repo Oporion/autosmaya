@@ -44,7 +44,7 @@ Für Ankauffotos, Ergebnisfeld und Auswertung fehlt der Datenbank noch eine Erg�
 
 1. In Supabase eine Sicherung anlegen.
 2. Den Inhalt von `supabase/migrations/20261228120000_anfragen_und_auswertung.sql` im SQL-Editor ausführen. Die Datei ergänzt nur und darf mehrfach laufen.
-3. In Vercel `SUPABASE_SERVICE_ROLE_KEY` eintragen und neu bereitstellen.
+3. In Vercel `SUPABASE_SERVICE_ROLE_KEY` mit dem Secret key (`sb_secret_…`) eintragen und neu bereitstellen.
 4. Über die Website eine Testanfrage mit Foto stellen und in der Verwaltung öffnen.
 
 **Nicht `supabase db push` verwenden.** Ältere Migrationen löschen Tabellen und legen Beispielfahrzeuge an. Die mobile.de-Funktion ebenfalls nicht aus diesem Repository bereitstellen, siehe `supabase/functions/mobile-de-sync/ACHTUNG.md`.

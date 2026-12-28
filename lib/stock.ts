@@ -1,6 +1,6 @@
 import 'server-only';
 import { cache } from 'react';
-import { SUPABASE_ANON_KEY, SUPABASE_URL } from './env.ts';
+import { keyHeaders, SUPABASE_ANON_KEY, SUPABASE_URL } from './env.ts';
 import { idFromSlug, PUBLIC_COLUMNS, toVehicle, type RawCar, type Vehicle } from './vehicle.ts';
 
 export const STOCK_TAG = 'fahrzeuge';
@@ -13,7 +13,7 @@ export type Stock = { ok: boolean; vehicles: Vehicle[] };
 export const getStock = cache(async (): Promise<Stock> => {
   try {
     const res = await fetch(`${SUPABASE_URL}/rest/v1/cars?select=${PUBLIC_COLUMNS}&order=created_at.desc`, {
-      headers: { apikey: SUPABASE_ANON_KEY, authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+      headers: keyHeaders(SUPABASE_ANON_KEY),
       next: { revalidate: 300, tags: [STOCK_TAG] },
       signal: AbortSignal.timeout(8000),
     });
