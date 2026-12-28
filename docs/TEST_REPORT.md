@@ -4,7 +4,7 @@ Stand 28.12.2026, automatische Tests gegen eine lokale Attrappe von Supabase mit
 
 | Prüfung | Ergebnis |
 |---|---|
-| Unit-Tests | 27 bestanden |
+| Unit-Tests | 30 bestanden |
 | Browser-Tests, Desktop und Handy | 59 bestanden, 9 übersprungen (gelten nur für das andere Gerät), 0 Fehler |
 | Barrierefreiheit mit axe, 14 Seiten, zwei Größen | 0 Verstöße |
 | TypeScript | 0 Fehler |
