@@ -36,7 +36,7 @@ export default async function Home() {
 
       <section className="rand abschnitt">
         <div className="kopfzeile"><h2>Neu im Bestand</h2>{cars.length > 0 && <Link href="/fahrzeuge" className="weiter">Alle {cars.length} Fahrzeuge <ArrowRight size={18} aria-hidden /></Link>}</div>
-        {!stock.ok ? <Outage phone={business.mobile.display} mobileDe={business.mobileDeUrl} /> : cars.length ? <div className="neu-liste"><VehicleGrid vehicles={cars.slice(0, 8)} /></div> : <p>Zurzeit ist kein Fahrzeug eingestellt. <Link href="/kontakt">Sagen Sie uns, was Sie suchen.</Link></p>}
+        {!stock.ok ? <Outage phone={business.mobile.display} mobileDe={business.mobileDeUrl} /> : cars.length ? <div className="neu-liste"><VehicleGrid vehicles={cars.slice(0, cars.length < 8 ? 4 : 8)} /></div> : <p>Zurzeit ist kein Fahrzeug eingestellt. <Link href="/kontakt">Sagen Sie uns, was Sie suchen.</Link></p>}
       </section>
 
       <section className="ankauf-band">

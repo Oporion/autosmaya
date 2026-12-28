@@ -1,10 +1,20 @@
 # Audit der bisherigen Website
 
-Geprüft wurde der Stand `89c377b` dieses Repositorys am 28.12.2026: Quellcode gelesen, gebaut, mit Testdaten im Browser geöffnet und gemessen. Die Live-Seite war aus der Arbeitsumgebung nicht erreichbar; Aussagen zu Hosting-Einstellungen, echten Fahrzeugdaten und Suchmaschinen-Index fehlen deshalb.
+Geprüft wurde der Stand `89c377b` dieses Repositorys am 28.12.2026: Quellcode gelesen, gebaut, mit Testdaten im Browser geöffnet und gemessen. Danach wurden am selben Tag autosmaya.de und die öffentlich lesbaren Fahrzeugdaten geprüft, nur lesend.
 
 ## Was die Seite war
 
 Vite-5-/React-18-Anwendung, die komplett im Browser gerendert wurde. Daten aus Supabase, Hosting bei Vercel, Verwaltung unter `/admin`, Import aus mobile.de über eine Supabase-Funktion.
+
+## Live-Prüfung am 28.12.2026
+
+- **Jede Unterseite antwortet beim direkten Aufruf mit 404:** `/showroom`, `/contact`, `/faq`, `/gallery`, `/legal`, `/admin` und jedes Fahrzeug. Nur wer auf der Startseite beginnt und klickt, kommt weiter. Geteilte Autos, Suchtreffer und ein Neuladen der Seite führen ins Leere; Impressum und Datenschutz sind nicht direkt erreichbar. Die neue Fassung leitet alle alten Adressen weiter.
+- **Die Hauptadresse ist `www.autosmaya.de`.** Canonical und Sitemap nannten die Fassung ohne www, die weiterleitet. Die neue Fassung nennt durchgehend www.
+- **Die Tabelle für Anfragen existiert nicht.** Die Anfragenliste der Verwaltung war also immer leer.
+- **16 Fahrzeuge, davon 5 verfügbar, 11 verkauft.** Letzter Zugang 04.09.2026. Beispielautos aus alten Migrationen sind nicht enthalten.
+- **Alle Fotos liegen auf dem Server von mobile.de.** Wird ein Inserat dort gelöscht, können sie verschwinden.
+- Importierte Texte enthielten unübersetzte Werte, zerteilte Ausstattung und die komplette Ausstattung doppelt in der Beschreibung. Die neue Fassung bereinigt das bei der Anzeige.
+- Bei allen 16 Fahrzeugen fehlt der Umsatzsteuerstatus, bei 9 die Angabe zur HU.
 
 ## Befunde
 
@@ -22,7 +32,8 @@ Vite-5-/React-18-Anwendung, die komplett im Browser gerendert wurde. Daten aus S
 | P1 | mobile.de-Import setzte unbekannten Kraftstoff auf „Benzin“, fehlendes Getriebe auf „Halbautomatik“ | Falsche Fahrzeugdaten | behoben: Feld bleibt leer |
 | P1 | Neue Fahrzeuge galten im Formular als „Unfallfahrzeug“, weil der Text „Nein“ als angehakt zählte | Falsche Fahrzeugdaten | behoben |
 | P1 | Verwaltung ohne Prüfung der Anmeldung; Daten nur durch Datenbankregeln geschützt | Oberfläche für Fremde sichtbar | behoben, getestet |
-| P1 | Tabelle `inquiries` wird benutzt, steht aber in keiner Migration | Anfragenliste eventuell immer leer | Migration liegt bereit |
+| P0 | Direkt aufgerufene Unterseiten liefern live 404 | Geteilte Autos, Suchtreffer, Impressum nicht erreichbar | behoben, lokal getestet |
+| P1 | Tabelle `inquiries` wird benutzt, existiert aber nicht | Anfragenliste immer leer | Migration liegt bereit |
 | P1 | Sitemap ohne Fahrzeuge | Schlechte Auffindbarkeit | behoben, getestet |
 | P2 | 800 ms künstlicher Ladebildschirm, 803 KB JavaScript, LCP 6,7–8,5 s | Absprünge auf dem Handy | behoben, gemessen |
 | P2 | Suchknopf ragte bei 390 px aus dem Bild | Bedienung | behoben, getestet bis 320 px |

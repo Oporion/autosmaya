@@ -1,6 +1,6 @@
 # Recherche
 
-Abrufdatum aller Quellen: 28.12.2026. **Einschränkung:** Externe Seiten ließen sich aus der Arbeitsumgebung nicht öffnen. Alle Aussagen beruhen auf Auszügen der Websuche, nicht auf vollständig gelesenen Seiten. Rechtliches ist keine Rechtsberatung.
+Abrufdatum aller Quellen: 28.12.2026. **Einschränkung:** Vollständig gelesen wurden nur die Cloudflare-Seiten zu Markdown und Suche für Agenten, llmstxt.org (Fassung 2.1) und isitagentready.com. Alle anderen Aussagen beruhen auf Auszügen der Websuche. Rechtliches ist keine Rechtsberatung.
 
 Einstufung: **Standard** (Norm, Gesetz) · **bewährt** (vom Anbieter dokumentiert, verbreitet) · **experimentell** · **Hype**.
 

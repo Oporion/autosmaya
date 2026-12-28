@@ -13,6 +13,10 @@
 | MCP-Karte, OAuth, Bezahlprotokolle | nein | bewusst nicht |
 | Lighthouse „Agentic Browsing“ | 25 | 100 |
 
-**isitagentready.com wurde nicht ausgeführt.** Der Dienst war nicht erreichbar und kann nur eine öffentliche Adresse prüfen. Nach dem Livegang mit der Voreinstellung für Inhaltsseiten testen. Fehlende Punkte für MCP, OAuth und Bezahlung sind richtig so: Es gibt diese Dienste nicht.
+## isitagentready.com, alte Website
+
+Ausgeführt am 28.12.2026 für www.autosmaya.de: **Stufe 1, „Basic Web Presence“**. Bestanden: robots.txt, Sitemap, Regeln für KI-Bots. Nicht bestanden: Link-Header, Markdown, Suche für Agenten, Content-Signal, API-Verzeichnis, WebMCP und Dienste, die es hier nicht gibt.
+
+Für die neue Fassung ist der Test erst nach dem Livegang möglich, weil er eine öffentliche Adresse braucht. Danach mit der Voreinstellung „Content Site“ wiederholen. Fehlende Punkte für MCP, OAuth und Bezahlung sind richtig so: Es gibt diese Dienste nicht.
 
 Diese Punkte machen die Website lesbar. Sie belegen nicht, dass eine KI Autosmaya empfiehlt.

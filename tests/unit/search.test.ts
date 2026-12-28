@@ -57,6 +57,21 @@ test('Mängel: eine Angabe pro Zeile, Aufzählungszeichen entfernt', () => {
   assert.deepEqual(all[0].defects, []);
 });
 
+test('Rohwerte aus dem mobile.de-Import werden übersetzt oder weggelassen', () => {
+  const v = toVehicle({ ...(cars[0] as RawCar), brand: 'MERCEDES-BENZ', specs: { interiorColor: 'OTHER_INTERIOR_TYPE', parkingAssist: 'REAR_VIEW_CAM, Vorne', category: 'EstateCar' }, additionalfeatures: 'Tank: 66 Ltr. (größer, Volumen 1), ABS' as never, features: [] });
+  const fact = (l: string) => v.facts.find((f) => f.label === l)?.value;
+  assert.equal(v.brand, 'Mercedes-Benz'); assert.equal(fact('Innenausstattung'), undefined); assert.equal(fact('Einparkhilfe'), 'Rückfahrkamera, Vorne'); assert.equal(fact('Fahrzeugtyp'), 'Kombi');
+  assert.deepEqual(v.features, ['Tank: 66 Ltr. (größer, Volumen 1)', 'ABS']);
+  assert.deepEqual(toVehicle({ ...(cars[0] as RawCar), features: ['Radio (MP3', 'AUX-IN)', 'ABS'], additionalfeatures: [] }).features, ['Radio (MP3, AUX-IN)', 'ABS']);
+  assert.deepEqual(['AUDI', 'SEAT', 'VW', 'SKODA', 'BMW'].map((brand) => toVehicle({ ...(cars[0] as RawCar), brand }).brand), ['Audi', 'SEAT', 'VW', 'Škoda', 'BMW']);
+});
+
+test('Inseratstext: Doppeltes entfällt, Eigenes bleibt', () => {
+  const v = toVehicle({ ...(cars[0] as RawCar), additionalfeatures: ['ABS', 'Spiegel', 'links', 'Motor 1', '2 Ltr. TSI'], features: [], description: 'Sonderausstattung:\nABS\n- Spiegel\n- links\n\nWeitere Ausstattung:\n- Motor 1\n- 2 Ltr. TSI' });
+  assert.deepEqual(v.features, ['ABS', 'Spiegel, links', 'Motor 1,2 Ltr. TSI']); assert.equal(v.description, '');
+  assert.equal(toVehicle({ ...(cars[0] as RawCar), features: ['ABS'], additionalfeatures: [], description: '**Hinweis:**\n- ABS\n- Leisten mit &quot;Logo&quot;' }).description, 'Hinweis:\n- Leisten mit "Logo"');
+});
+
 test('Interne Spalten gelangen nicht ins öffentliche Modell', () => {
   const v = toVehicle({ ...(cars[0] as RawCar), purchase_price: 4711, internal_note: 'geheim' } as RawCar);
   assert.ok(!/4711|geheim/.test(JSON.stringify(v)));

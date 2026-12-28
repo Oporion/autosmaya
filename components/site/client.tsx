@@ -26,7 +26,12 @@ export function Listener() {
       if (a.dataset.ereignis) track(a.dataset.ereignis as EventName, a.dataset.fahrzeug);
       const menu = a.closest<HTMLElement>('#menue'); if (menu?.matches(':popover-open')) menu.hidePopover();
     };
-    document.addEventListener('click', onClick); return () => document.removeEventListener('click', onClick);
+    // Fotos aus mobile.de verschwinden, wenn das Inserat dort gelöscht wird. Dann bleibt die Fläche leer statt eines kaputten Symbols.
+    const hide = (img: HTMLImageElement) => { if (img.closest('.bild, .galerie-streifen')) img.style.visibility = 'hidden'; };
+    const onError = (e: Event) => { if (e.target instanceof HTMLImageElement) hide(e.target); };
+    document.querySelectorAll('img').forEach((i) => { if (i.complete && i.currentSrc && !i.naturalWidth) hide(i); });
+    document.addEventListener('click', onClick); document.addEventListener('error', onError, true);
+    return () => { document.removeEventListener('click', onClick); document.removeEventListener('error', onError, true); };
   }, []);
   return null;
 }

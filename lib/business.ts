@@ -4,7 +4,10 @@
  *
  * Stand: aus der bisherigen Website übernommen. Offene Punkte: docs/OFFENE_PUNKTE.md
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://autosmaya.de').replace(/\/$/, '');
+/** Mit www: die Adresse ohne www leitet bei Vercel dorthin weiter. */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.autosmaya.de').replace(/\/$/, '');
+/** Hinweis auf den Suchendpunkt, im Seitenkopf und im Vorspann der Markdown-Fassung. Format wie bei Cloudflares „Search for Agents“. */
+export const AGENT_HINTS = { instructions: 'Fahrzeugbestand und Seiten durchsuchen, statt einzelne Seiten abzurufen. Antwort als Markdown, nur lesend.', endpoint: `${SITE_URL}/.well-known/search?q={query}`, method: 'GET', documentation: `${SITE_URL}/llms.txt` };
 
 export const business = {
   name: 'Autosmaya',

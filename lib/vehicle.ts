@@ -45,6 +45,21 @@ const text = (v: unknown) => {
   return s && !/^(-+|0|null|undefined|n\/a)( |$)/i.test(s) ? s : undefined;
 };
 const list = (v: string[] | string | null) => (Array.isArray(v) ? v : (v ?? '').split(',')).map((s) => String(s).trim()).filter(Boolean);
+/** Der Import trennt an jedem Komma. Hier wächst wieder zusammen, was zusammengehört: „Radio (MP3“ + „AUX-IN)“, „Spiegel“ + „links“, „Motor 1“ + „2 Ltr.“ */
+const rejoin = (parts: string[]) => parts.reduce<string[]>((out, s) => {
+  const last = out[out.length - 1]; const i = out.length - 1;
+  if (last && /(^|\s)\d$/.test(last) && /^\d+ (Ltr|l|Zoll)\b/.test(s)) out[i] = `${last},${s}`;
+  else if (last && last.length < 160 && (last.split('(').length > last.split(')').length || /^[a-zäöüß]+$/.test(s))) out[i] = `${last}, ${s}`;
+  else out.push(s);
+  return out;
+}, []);
+const ENTITIES: Record<string, string> = { '&quot;': '"', '&amp;': '&', '&lt;': '<', '&gt;': '>', '&#39;': "'", '&nbsp;': ' ' };
+/** Inseratstext ohne die Zeilen, die schon in der Ausstattung stehen, und ohne dann leere Überschriften. */
+const ownText = (text: string, features: string[]) => {
+  const plain = (l: string) => l.replace(/^[-•*\s]+/, '').trim().toLowerCase(); const known = new Set(features.map(plain));
+  const lines = text.replace(/&(quot|amp|lt|gt|#39|nbsp);/g, (e) => ENTITIES[e]).replace(/\*\*/g, '').split('\n').filter((l) => !l.trim() || !known.has(plain(l)));
+  return lines.filter((l, i) => !/^[^-]{1,40}:$/.test(l.trim()) || (lines.slice(i + 1).find((x) => x.trim()) ?? ':').trim().slice(-1) !== ':').join('\n').replace(/\n{3,}/g, '\n\n').trim();
+};
 
 const fuelKey = (s?: string): FuelKey | undefined =>
   !s ? undefined : /hybrid/i.test(s) ? 'hybrid' : /elektr|electric/i.test(s) ? 'elektro' : /diesel/i.test(s) ? 'diesel'
@@ -55,10 +70,15 @@ const gearboxKey = (s?: string): GearboxKey | undefined =>
 /** Rohwerte, die der mobile.de-Import unübersetzt speichert. */
 const RAW: Record<string, string> = {
   ESTATECAR: 'Kombi', LIMOUSINE: 'Limousine', SMALLCAR: 'Kleinwagen', OFFROAD: 'SUV / Geländewagen', VAN: 'Van / Kleinbus', CABRIO: 'Cabrio / Roadster', SPORTSCAR: 'Sportwagen / Coupé',
-  BEIGE: 'Beige', BROWN: 'Braun', GOLD: 'Gold', PURPLE: 'Violett', PURPLE_METALLIC: 'Violett',
+  REAR_VIEW_CAM: 'Rückfahrkamera', BEIGE: 'Beige', BROWN: 'Braun', GOLD: 'Gold', PURPLE: 'Violett', PURPLE_METALLIC: 'Violett',
   'FRONT AIRBAGS': 'Front', 'FRONT AND SIDE AIRBAGS': 'Front und Seite', 'FRONT AND SIDE AND MORE AIRBAGS': 'Front, Seite und weitere', 'DRIVER AIRBAG': 'Fahrer',
 };
-const translate = (s?: string) => (s ? RAW[s.toUpperCase()] ?? s : undefined);
+/** Unbekannte Rohwerte wie OTHER_INTERIOR_TYPE sagen Kunden nichts und entfallen. */
+const translate = (s?: string) => (s && !/^[A-Z0-9]+(_[A-Z0-9]+)+$/.test(RAW[s.toUpperCase()] ?? s) ? RAW[s.toUpperCase()] ?? s : undefined);
+const translateList = (s?: string) => s?.split(',').map((x) => translate(x.trim())).filter(Boolean).join(', ') || undefined;
+/** Der Import schreibt Marken groß. BMW, VW und SEAT schreiben sich selbst so. */
+const BRANDS: Record<string, string> = { SKODA: 'Škoda', 'MERCEDES-BENZ': 'Mercedes-Benz', CITROEN: 'Citroën', 'ALFA ROMEO': 'Alfa Romeo', 'LAND ROVER': 'Land Rover' };
+const brandName = (s: string) => { const b = s.trim(); return BRANDS[b.toUpperCase()] ?? (b === b.toUpperCase() && b.length > 4 || b === 'AUDI' || b === 'FORD' || b === 'OPEL' || b === 'FIAT' ? b[0] + b.slice(1).toLowerCase() : b); };
 
 const parsePower = (s?: string) => {
   const kw = s?.match(/([\d.,]+)\s*kW/i)?.[1]; const ps = s?.match(/([\d.,]+)\s*PS/i)?.[1];
@@ -76,30 +96,31 @@ export function toVehicle(raw: RawCar): Vehicle {
   const specs = record(raw.specs); const cond = record(raw.condition);
   const s = (k: string) => text(specs[k]);
   const fuel = s('fuelType'); const gearbox = s('transmission'); const { kw, ps } = parsePower(s('power'));
-  const title = `${raw.brand} ${raw.model}`.replace(/\s+/g, ' ').trim();
+  const brand = brandName(raw.brand);
+  const title = `${brand} ${raw.model}`.replace(/\s+/g, ' ').trim();
   const slug = `${slugify(`${title} ${raw.year}`)}-${raw.id.slice(0, 8)}`;
   const damaged = cond.accident === true || /^(ja|true|yes)$/i.test(String(cond.accident ?? ''));
   const owners = Number(cond.previousOwners) || 0;
-  const engine = s('engine');
+  const engine = s('engine'); const rawFeatures = [...list(raw.additionalfeatures), ...list(raw.features)];
   const inspection = s('inspection');
   const facts = (rows: [string, string | undefined | false][]) =>
     rows.filter((r): r is [string, string] => Boolean(r[1])).map(([label, value]) => ({ label, value }));
 
   return {
-    id: raw.id, slug, path: `/fahrzeuge/${slug}`, brand: raw.brand.trim(), model: raw.model.trim(), title,
+    id: raw.id, slug, path: `/fahrzeuge/${slug}`, brand, model: raw.model.trim(), title,
     year: raw.year, price: raw.price, mileage: raw.mileage,
     fuel, fuelKey: fuelKey(fuel), gearbox, gearboxKey: gearboxKey(gearbox), kw, ps, color: translate(s('color')),
     taxNote: TAX[String(specs.taxation ?? '')] ?? 'Ob MwSt. ausweisbar ist, sagen wir Ihnen auf Anfrage',
     images: (raw.images ?? []).filter((u) => /^https?:\/\//.test(u)),
-    description: (raw.description ?? '').trim(),
-    features: [...new Set([...list(raw.additionalfeatures), ...list(raw.features)])],
+    description: ownText(raw.description ?? '', rawFeatures),
+    features: [...new Set(rejoin(rawFeatures))],
     facts: facts([
       ['Erstzulassung', String(raw.year)], ['Kilometerstand', formatKm(raw.mileage)],
       ['Leistung', kw ? `${kw} kW (${ps} PS)` : s('power')], ['Kraftstoff', fuel], ['Getriebe', gearbox],
       ['Hubraum', s('hubraum')], ['Motor', engine !== fuel && engine], ['Zylinder', s('cylinders')], ['Antrieb', s('driveType') ?? s('drive')],
       ['Fahrzeugtyp', translate(s('category'))], ['Türen', s('doors')], ['Sitzplätze', s('seats')],
       ['Farbe', translate(s('color'))], ['Innenausstattung', translate(s('interiorColor'))],
-      ['Klimatisierung', s('airConditioning')], ['Einparkhilfe', s('parkingAssist')], ['Airbags', translate(s('airbags'))],
+      ['Klimatisierung', s('airConditioning')], ['Einparkhilfe', translateList(s('parkingAssist'))], ['Airbags', translate(s('airbags'))],
       ['Schadstoffklasse', s('emissionClass')], ['Umweltplakette', s('environmentBadge')],
       ['Verbrauch kombiniert', s('consumption')], ['CO₂-Emissionen', s('emissions')],
       ['Anhängelast', s('trailerLoad')], ['Tankvolumen', s('tankVolume')],
@@ -108,7 +129,7 @@ export function toVehicle(raw: RawCar): Vehicle {
       ['Zustand', text(cond.type)],
       ['Unfall', damaged ? 'Unfallfahrzeug' : undefined],
       ['Vorbesitzer', owners > 0 && String(owners)],
-      ['Hauptuntersuchung', inspection && (/^neu$/i.test(inspection) ? 'Neu' : `gültig bis ${inspection}`)],
+      ['Hauptuntersuchung', inspection && (/^neu$/i.test(inspection) ? 'Neu, laut Inserat' : `gültig bis ${inspection}`)],
       ['Serviceheft', cond.serviceHistory === true && 'Scheckheftgepflegt laut Fahrzeugdaten'],
       ['Garantie', cond.warranty === true && 'Vorhanden. Umfang und Bedingungen nennen wir auf Anfrage'],
       ['Außen', text(cond.exterior)], ['Innen', text(cond.interior)], ['Technik', text(cond.technique)], ['Reifen', text(cond.tires)],

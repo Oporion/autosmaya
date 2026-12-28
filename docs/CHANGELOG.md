@@ -1,5 +1,9 @@
 # Änderungen
 
+## 28.12.2026: Abgleich mit dem echten Bestand
+
+Hauptadresse auf www umgestellt, Marken und Rohwerte aus dem Import lesbar gemacht, doppelte Ausstattung aus Beschreibungen entfernt, lange Listen eingeklappt, fehlende Fotos ohne kaputtes Symbol.
+
 ## 28.12.2026: Neue Website
 
 **Neu:** Fahrzeugseiten mit eigener Adresse, Freitextsuche und Filter in der URL, Vergleich, Probefahrt- und Ankaufanfrage mit Fotos, Suchauftrag, Markdown, API, Suchendpunkt, Auswertung, Felder für Steuer und Mängel, Logo und Gestaltung.

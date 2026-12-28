@@ -9,6 +9,6 @@
 - Fehlende Frage: 400. Datenbankausfall ohne Zwischenspeicher: 503.
 - Höchstens 300 Zeichen Frage und 20 Fahrzeuge.
 
-Der Pfad folgt der Cloudflare-Beta vom 25.11.2026. Eine Norm gibt es nicht, und kein großer Assistent hat bestätigt, die Hinweise im Seitenkopf (`agent:endpoint` usw.) zu lesen. Die genaue Schreibweise dieser Hinweise stammt aus Fachartikeln und ist nicht am Original geprüft.
+Der Pfad folgt der Cloudflare-Beta vom 25.11.2026. Eine Norm gibt es nicht, und kein großer Assistent hat bestätigt, die Hinweise im Seitenkopf (`agent:endpoint` usw.) zu lesen. Schreibweise und Vorspann der Markdown-Fassung sind am [Original von Cloudflare](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/) geprüft. Die dort zusätzlich angebotene HTTP-Methode `QUERY` fehlt, weil Next.js sie nicht unterstützt; `GET` genügt.
 
 Cloudflares Dienst wurde nicht gewählt: Die Domain müsste über Cloudflare laufen, und ab 1.000 Abfragen im Monat fallen Gebühren an.

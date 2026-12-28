@@ -1,10 +1,10 @@
 # Tests
 
-Stand 28.12.2026, alles gegen eine lokale Attrappe von Supabase mit Testdaten.
+Stand 28.12.2026, automatische Tests gegen eine lokale Attrappe von Supabase mit Testdaten. Zusätzlich wurde die neue Fassung lokal mit dem echten Fahrzeugbestand gebaut und angesehen, rein lesend.
 
 | Prüfung | Ergebnis |
 |---|---|
-| Unit-Tests | 25 bestanden |
+| Unit-Tests | 27 bestanden |
 | Browser-Tests, Desktop und Handy | 59 bestanden, 9 übersprungen (gelten nur für das andere Gerät), 0 Fehler |
 | Barrierefreiheit mit axe, 14 Seiten, zwei Größen | 0 Verstöße |
 | TypeScript | 0 Fehler |
@@ -16,7 +16,8 @@ Stand 28.12.2026, alles gegen eine lokale Attrappe von Supabase mit Testdaten.
 
 ## Nicht geprüft
 
-- autosmaya.de und die echte Datenbank
+- Speichern in der echten Datenbank (die Tabelle fehlt dort noch)
+- echte Fahrzeugfotos: Der Bildserver von mobile.de war gesperrt
 - der echte mobile.de-Abgleich
 - Betrieb auf Vercel, dortiger Zwischenspeicher
 - Versand der E-Mail-Meldung

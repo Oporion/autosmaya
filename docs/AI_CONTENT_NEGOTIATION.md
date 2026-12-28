@@ -1,7 +1,7 @@
 # HTML oder Markdown unter derselben Adresse
 
 ```bash
-curl -H "Accept: text/markdown" https://autosmaya.de/fahrzeuge
+curl -H "Accept: text/markdown" https://www.autosmaya.de/fahrzeuge
 ```
 
 | Accept | Antwort |
@@ -22,9 +22,9 @@ Freitext aus Inseraten wird in Markdown entschärft und als Zitat gekennzeichnet
 **Nach dem Livegang prüfen:**
 
 ```bash
-curl -sI https://autosmaya.de/ | grep -iE "content-type|vary"
+curl -sI https://www.autosmaya.de/ | grep -iE "content-type|vary"
 ```
 
 ```bash
-curl -sI -H "Accept: text/markdown" https://autosmaya.de/ | grep -i content-type
+curl -sI -H "Accept: text/markdown" https://www.autosmaya.de/ | grep -i content-type
 ```

@@ -36,5 +36,5 @@ mobile.de ──Import von Hand──▶ Verwaltung (/admin) ──▶ Supabase 
 |---|---|---|
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | vorhanden | öffentlicher Datenzugriff |
 | `SUPABASE_SERVICE_ROLE_KEY` | **ja, für Formulare** | nur auf dem Server, nie ins Repository |
-| `NEXT_PUBLIC_SITE_URL` | nein | Standard `https://autosmaya.de` |
+| `NEXT_PUBLIC_SITE_URL` | nein | Standard `https://www.autosmaya.de` |
 | `RESEND_API_KEY`, `LEAD_EMAIL_FROM`, `LEAD_EMAIL_TO` | nein | E-Mail bei neuer Anfrage |
