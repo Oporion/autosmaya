@@ -32,3 +32,15 @@ Alle 28.12.2026, **ohne direkten Zugriff**: Die Seiten ließen sich nicht öffne
 | 26 | [Car Planet](https://cardealermagazine.co.uk/car-dealer-used-car-awards-2025-car-planet-used-car-website-winner/321010) | Klarheit gewinnt Preise | Leitlinie | Chatbot |
 
 Zu Godly gab es keine verwertbaren Treffer.
+
+## 21st.dev, direkt angesehen am 28.12.2026
+
+Beschreibungen gelesen, die laufenden Vorschauen lagen auf einem gesperrten Server. Übernommen wurde die Idee, kein Code und kein Paket.
+
+| Vorbild | Idee | Umgesetzt als |
+|---|---|---|
+| [Step Stack](https://21st.dev/@reacthive/components/step-stack) (MIT) | Schritte rollen sich aus und stapeln sich | Ankauf in drei Karten |
+| [Card Deal](https://21st.dev/@reacthive/components/card-deal) (MIT) | Karten werden beim Scrollen ausgeteilt | Neu im Bestand |
+| [Facts Hero](https://21st.dev/@sajad/components/facts-hero) (MIT) | Zahlen rollen wie ein Zählwerk | Preis auf der Bühne |
+
+Bewusst nicht: [Focus Blur Carousel](https://21st.dev/@kedhareswer/components/focus-pull-carousel) (unscharfe Nachbarn erschweren das Vergleichen von Autos), Effekte mit GSAP oder Three.js (Ladezeit).

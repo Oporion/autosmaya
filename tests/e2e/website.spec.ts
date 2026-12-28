@@ -117,6 +117,9 @@ test('Verwaltung: Schutz, Anmeldung, Anfrage bearbeiten, Auswertung', async ({ p
 test('Bühne: wechselt per Klick, hält auf Wunsch an und läuft bei „Bewegung reduzieren“ nicht von allein', async ({ page }) => {
   await page.goto('/'); const pick = page.getByRole('list', { name: 'Fahrzeug auswählen' }).getByRole('button'); const sign = page.locator('.buehne-schild');
   const first = await sign.getAttribute('href'); await pick.nth(1).click(); await expect(pick.nth(1)).toHaveAttribute('aria-pressed', 'true'); await expect(sign).not.toHaveAttribute('href', first!);
+  // Die Ziffernrolle zeigt nebeneinander genau so viele Zeichen wie der echte Preis.
+  const price = (await sign.locator('.unsichtbar').textContent())!; const parts = await sign.locator('.rolle > *').evaluateAll((l) => l.map((e) => e.getBoundingClientRect()).map((r) => [r.left, r.top, r.width])); expect(parts).toHaveLength(price.length);
+  expect(parts.every(([x, y, w], i) => w > 0 && y === parts[0][1] && (i === 0 || x > parts[i - 1][0]))).toBe(true);
   await page.getByRole('button', { name: 'Wechsel anhalten' }).click(); await expect(page.getByRole('button', { name: 'Wechsel fortsetzen' })).toBeVisible();
   await page.emulateMedia({ reducedMotion: 'reduce' }); await page.reload(); await page.waitForTimeout(2000);
   expect(await page.locator('.takt i').evaluate((e) => getComputedStyle(e).animationName)).toBe('none');

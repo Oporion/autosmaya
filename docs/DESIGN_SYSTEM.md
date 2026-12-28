@@ -2,7 +2,7 @@
 
 Quelle: `app/(site)/site.css`. Werte ändern heißt: oben bei `:root` ändern.
 
-**Idee:** Weiße Ausstellungsfläche, viel Abstand, Gold nur für Handlung und Marke. Die Schräge aus dem Logo kommt einmal vor: als Schnitt im Kopfbild. Schwarz tragen nur die Ankauf-Fläche und die Fußzeile.
+**Idee:** Die Startseite beginnt als dunkle Bühne, auf der die echten Autos mit der Schräge aus dem Logo wechseln. Darunter weiße Fläche mit großen Fotos und großer Schrift. Schwarz tragen Bühne, Ankauf und Fußzeile, Gold steht für Handlung und Marke.
 
 | Farbe | Wert | Einsatz | Kontrast |
 |---|---|---|---|
@@ -22,7 +22,19 @@ Helles Gold steht nie als Text auf Weiß (nur 1,8:1).
 **Ecken:** Knöpfe und Felder 8 px, Fotos 14 px, große Flächen 20 px, Filterwerte und Hinweise rund. **Schatten:** keine. **Klickflächen:** mindestens 44 px.
 **Umbrüche:** rund 750 px (Kopfzeile), 990 px (Filter offen, Angebot neben den Fotos).
 
-**Bewegung:** 160 ms für Rückmeldung, 320–420 ms für Übergänge. Fahrzeugfoto wandert von der Liste auf die Fahrzeugseite (View Transition). Nichts bewegt sich von allein, kein Inhalt wird eingeblendet. Bei „Bewegung reduzieren“ entfallen alle Animationen.
+**Bewegung:** 160 ms für Rückmeldung, 320–420 ms für Übergänge. Fahrzeugfoto wandert von der Liste auf die Fahrzeugseite (View Transition). Bei „Bewegung reduzieren“ entfallen alle Animationen.
+
+| Baustein | Bewegung | Datei |
+|---|---|---|
+| Bühne | Autos wechseln alle 7 s, mit Pausentaste; hält bei Mauszeiger, Tastatur und außerhalb des Bildes an | `Stage.tsx` |
+| Preis im Schild | Ziffern rollen ein | `Motion.tsx` |
+| Marken | großes Band läuft mit dem Scrollen | `Motion.tsx` |
+| Neu im Bestand | Karten werden ausgeteilt, Reihe zum Wischen | `Rail.tsx` |
+| Foto der Karte | Maus blättert durch die ersten fünf Fotos | `CardPhotos.tsx` |
+| Aussage | Text füllt sich beim Scrollen, bleibt immer lesbar (3:1) | `Motion.tsx` |
+| Ankauf | Schritte rollen sich aus und stapeln sich | `site.css` |
+
+Alles, was am Scrollen hängt, ist reines CSS (`animation-timeline`). Kann ein Browser das nicht, steht der Inhalt fertig da.
 
 **Sprache:** Sie-Form, kurze Sätze, keine Superlative. Fehlt eine Angabe, steht dort nichts oder „keine Angabe“.
 

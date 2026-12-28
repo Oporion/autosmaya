@@ -4,6 +4,11 @@ export const WordReveal = ({ text }: { text: string }) => {
   return <p className="worte">{words.map((w, i) => <span key={i} style={{ '--i': i / words.length } as React.CSSProperties}>{w} </span>)}</p>;
 };
 
+/** Preis, dessen Ziffern wie ein Zählwerk einrollen. Die Ziffernrolle steckt im CSS, im HTML steht nur der echte Preis. */
+export const Reel = ({ text }: { text: string }) => (
+  <><span className="unsichtbar">{text}</span><span className="rolle" aria-hidden>{[...text].map((c, i) => /\d/.test(c) ? <i key={i} style={{ '--z': Number(c), '--i': i } as React.CSSProperties} /> : <s key={i} data-z={c} />)}</span></>
+);
+
 /** Laufband aus den Marken, die wirklich im Bestand stehen. Läuft nur beim Scrollen, daher keine Pausentaste nötig. Reiner Schmuck. */
 export const BrandBand = ({ brands }: { brands: string[] }) => {
   if (!brands.length) return null;

@@ -1,5 +1,9 @@
 # Änderungen
 
+## 28.12.2026: Bewegung und neue Startseite
+
+Dunkle Bühne mit wechselnden Autos, Karten zum Durchblättern, Bewegung beim Scrollen, große Schrift. Vorschaubilder beim Teilen, IndexNow, mehr strukturierte Daten.
+
 ## 28.12.2026: Datenbank eingerichtet
 
 Tabellen für Anfragen und Zähler, privater Speicher für Ankauffotos, Funktion `website`. Verwaltung nur noch für freigegebene Konten. Auf der Vercel-Vorschau getestet: Ankaufanfrage mit Foto, Probefahrt, Zähler, echte Fahrzeugfotos.

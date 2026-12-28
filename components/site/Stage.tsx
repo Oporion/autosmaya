@@ -3,6 +3,7 @@ import { ArrowRight, Pause, Play } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { CarImage } from './CarImage.tsx';
+import { Reel } from './Motion.tsx';
 
 export type StageCar = { href: string; title: string; facts: string; price: string; image: string };
 
@@ -34,7 +35,7 @@ export function Stage({ cars, children }: { cars: StageCar[]; children: React.Re
             <div className="dia-innen"><CarImage src={c.image} alt={i === now ? c.title : ''} priority={i === 0} sizes="(min-width: 900px) 62vw, 100vw" /></div>
           </div>))}
         <span className="schnitt" key={now} aria-hidden />
-        <Link href={car.href} className="buehne-schild" key={car.href}><span><strong>{car.title}</strong><small>{car.facts}</small></span><b>{car.price}</b><ArrowRight size={20} aria-hidden /></Link>
+        <Link href={car.href} className="buehne-schild" key={car.href}><span><strong>{car.title}</strong><small>{car.facts}</small></span><b><Reel text={car.price} /></b><ArrowRight size={20} aria-hidden /></Link>
       </div>}
       {cars.length > 1 && <div className="buehne-wahl rand">
         <ul aria-label="Fahrzeug auswählen">{cars.map((c, i) => (

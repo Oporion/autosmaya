@@ -6,6 +6,9 @@
 - Fahrzeugadresse `/fahrzeuge/marke-modell-jahr-nummer`. Ändert sich der Name, leitet die alte Adresse weiter.
 - Strukturierte Daten: `AutoDealer`, `WebSite`, `BreadcrumbList`, `ItemList`, `Product`+`Car` mit `Offer`. Sie enthalten nur, was auch sichtbar ist. Google zeigt dafür keine Fahrzeug-Sonderdarstellung mehr; der Nutzen liegt in eindeutigen Daten.
 - Sitemap mit allen verfügbaren Fahrzeugen, Änderungsdatum und Bildern.
+- Vorschaubild beim Teilen: bei Autos das erste Foto, sonst `public/marke/teilen.png`. Wichtig für Links in WhatsApp.
+- Liste und Suchtreffer nennen Anzahl und Preisspanne aus dem echten Bestand.
+- **IndexNow:** Speichert die Verwaltung eine Änderung, erfahren Bing und andere teilnehmende Suchmaschinen davon. Nur auf der Live-Seite. Google nimmt nicht teil.
 
 | Alte Adresse | Neu | Status |
 |---|---|---|
