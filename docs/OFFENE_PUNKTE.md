@@ -13,5 +13,5 @@
 | 9 | Garantie, HU-Zusage, Finanzierungspartner: nur mit Nachweis wieder aufnehmen | Inhaber | – |
 | 10 | KI-Training erlauben oder ablehnen (`AI_TRAINING`) | Inhaber | – |
 | 11 | Laufende mobile.de-Funktion ins Repository holen | Technik | automatischer Abgleich |
-| 12 | Fotos liegen bei mobile.de: vor dem Löschen eines Inserats in die Verwaltung hochladen | Betrieb | – |
+| 12 | Fotos liegen bei mobile.de, bei einem verkauften Auto ist das Titelfoto dort schon gelöscht: vor dem Löschen eines Inserats in die Verwaltung hochladen | Betrieb | – |
 | 13 | Vercel-Tarif für gewerbliche Nutzung prüfen | Inhaber | – |

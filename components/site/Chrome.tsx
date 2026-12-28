@@ -8,7 +8,7 @@ export function Header() {
   return (
     <header className="kopf">
       <div className="kopf-zeile rand">
-        <Link href="/" className="logo" aria-label="Autosmaya, zur Startseite"><img src="/marke/logo-kurz-dunkel.svg" width={231} height={24} alt="" /></Link>
+        <Link href="/" className="logo" aria-label="Autosmaya, zur Startseite"><img src="/marke/logo-kurz-hell.svg" width={231} height={24} alt="" /></Link>
         <nav className="kopf-nav" aria-label="Hauptnavigation">
           <NavLink href="/fahrzeuge">Fahrzeuge</NavLink><NavLink href="/fahrzeugankauf">Auto verkaufen</NavLink>
           <span className="nur-breit"><NavLink href="/service">Service</NavLink><NavLink href="/kontakt">Kontakt</NavLink></span><SavedLink />

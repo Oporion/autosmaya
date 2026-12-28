@@ -30,7 +30,8 @@ export default async function Home() {
           <form action="/fahrzeuge" className="suchfeld" role="search"><input type="search" name="q" aria-label="Fahrzeug suchen, in eigenen Worten" placeholder="z. B. Automatik bis 12.000 €" maxLength={120} enterKeyHint="search" /><button className="knopf gold" type="submit">Suchen</button></form>
           {budgets.length > 0 && <ul className="budgets" aria-label="Nach Preis">{budgets.map((b) => <li key={b.max}><Link href={`/fahrzeuge?preis_bis=${b.max}`}>bis {formatPrice(b.max)} <span>({b.n})</span></Link></li>)}</ul>}
         </div>
-        {lead && <Link href={lead.path} className="held-bild"><span className="schnitt" aria-hidden /><span className="held-foto"><CarImage src={lead.images[0]} alt={`${lead.title}, neu im Bestand`} priority sizes="(min-width: 900px) 56vw, 100vw" /></span>
+        {/* Das erste Foto ist oft eine Werbemontage mit Text. Hier zählt das ruhige zweite Bild. */}
+        {lead && <Link href={lead.path} className="held-bild"><span className="schnitt" aria-hidden /><span className="held-foto"><CarImage src={lead.images[1] ?? lead.images[0]} alt={`${lead.title}, neu im Bestand`} priority sizes="(min-width: 900px) 56vw, 100vw" /></span>
           <span className="held-schild"><strong>{lead.title}</strong> {formatPrice(lead.price)} <ArrowRight size={18} aria-hidden /></span></Link>}
       </section>
 
@@ -42,7 +43,7 @@ export default async function Home() {
       <section className="ankauf-band">
         <div className="rand">
           <div><h2>Auto verkaufen? Wir kaufen an.</h2><p>Eckdaten und Fotos schicken, erste Einschätzung bekommen, Termin machen. Auch ohne dass Sie bei uns kaufen.</p></div>
-          <form action="/fahrzeugankauf" className="ankauf-start"><div className="feld"><label htmlFor="a-marke">Marke</label><input id="a-marke" name="marke" autoComplete="off" maxLength={80} /></div><div className="feld"><label htmlFor="a-modell">Modell</label><input id="a-modell" name="modell" autoComplete="off" maxLength={80} /></div><div className="feld"><label htmlFor="a-km">Kilometerstand</label><input id="a-km" name="km" inputMode="numeric" maxLength={20} /></div><button className="knopf dunkel" type="submit">Weiter</button></form>
+          <form action="/fahrzeugankauf" className="ankauf-start"><div className="feld"><label htmlFor="a-marke">Marke</label><input id="a-marke" name="marke" autoComplete="off" maxLength={80} /></div><div className="feld"><label htmlFor="a-modell">Modell</label><input id="a-modell" name="modell" autoComplete="off" maxLength={80} /></div><div className="feld"><label htmlFor="a-km">Kilometerstand</label><input id="a-km" name="km" inputMode="numeric" maxLength={20} /></div><button className="knopf gold" type="submit">Weiter</button></form>
         </div>
       </section>
 

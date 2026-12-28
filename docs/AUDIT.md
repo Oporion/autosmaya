@@ -8,7 +8,7 @@ Vite-5-/React-18-Anwendung, die komplett im Browser gerendert wurde. Daten aus S
 
 ## Live-Prüfung am 28.12.2026
 
-- **Jede Unterseite antwortet beim direkten Aufruf mit 404:** `/showroom`, `/contact`, `/faq`, `/gallery`, `/legal`, `/admin` und jedes Fahrzeug. Nur wer auf der Startseite beginnt und klickt, kommt weiter. Geteilte Autos, Suchtreffer und ein Neuladen der Seite führen ins Leere; Impressum und Datenschutz sind nicht direkt erreichbar. Die neue Fassung leitet alle alten Adressen weiter.
+- **Seit 28.12.2026 behoben (`378b981`), vorher: Jede Unterseite antwortete beim direkten Aufruf mit 404:** `/showroom`, `/contact`, `/faq`, `/gallery`, `/legal`, `/admin` und jedes Fahrzeug. Nur wer auf der Startseite beginnt und klickt, kommt weiter. Geteilte Autos, Suchtreffer und ein Neuladen der Seite führen ins Leere; Impressum und Datenschutz sind nicht direkt erreichbar. Die neue Fassung leitet alle alten Adressen weiter.
 - **Die Hauptadresse ist `www.autosmaya.de`.** Canonical und Sitemap nannten die Fassung ohne www, die weiterleitet. Die neue Fassung nennt durchgehend www.
 - **Die Tabelle für Anfragen existiert nicht.** Die Anfragenliste der Verwaltung war also immer leer.
 - **16 Fahrzeuge, davon 5 verfügbar, 11 verkauft.** Letzter Zugang 04.09.2026. Beispielautos aus alten Migrationen sind nicht enthalten.
@@ -20,7 +20,7 @@ Vite-5-/React-18-Anwendung, die komplett im Browser gerendert wurde. Daten aus S
 
 | Prio | Befund | Folge | Stand |
 |---|---|---|---|
-| P0 | Das Kontaktformular wartete 1,5 Sekunden, meldete „erfolgreich gesendet“ und verschickte nichts | Anfragen gingen verloren | behoben, getestet |
+| P0 | Das Kontaktformular wartete 1,5 Sekunden, meldete „erfolgreich gesendet“ und verschickte nichts | Anfragen gingen verloren | live ersetzt durch WhatsApp und E-Mail; neue Fassung getestet |
 | P0 | Server lieferte eine leere Hülle ohne Fahrzeugdaten | Suchmaschinen ohne JavaScript, KI-Crawler und Linkvorschauen sahen kein Auto | behoben, getestet |
 | P0 | Jede Unterseite hatte Titel und Canonical der Startseite | Fahrzeugseiten erklärten sich selbst zur Kopie | behoben, getestet |
 | P0 | Unbelegte Aussagen: 12 Monate Garantie, TÜV-geprüft, 500+ Kunden, 150+ Fahrzeuge, vier feste 5-Sterne-Stimmen, „Unfallfrei“ als Voreinstellung | Irreführung, Abmahnrisiko | entfernt |
@@ -32,7 +32,7 @@ Vite-5-/React-18-Anwendung, die komplett im Browser gerendert wurde. Daten aus S
 | P1 | mobile.de-Import setzte unbekannten Kraftstoff auf „Benzin“, fehlendes Getriebe auf „Halbautomatik“ | Falsche Fahrzeugdaten | behoben: Feld bleibt leer |
 | P1 | Neue Fahrzeuge galten im Formular als „Unfallfahrzeug“, weil der Text „Nein“ als angehakt zählte | Falsche Fahrzeugdaten | behoben |
 | P1 | Verwaltung ohne Prüfung der Anmeldung; Daten nur durch Datenbankregeln geschützt | Oberfläche für Fremde sichtbar | behoben, getestet |
-| P0 | Direkt aufgerufene Unterseiten liefern live 404 | Geteilte Autos, Suchtreffer, Impressum nicht erreichbar | behoben, lokal getestet |
+| P0 | Direkt aufgerufene Unterseiten liefern live 404 | Geteilte Autos, Suchtreffer, Impressum nicht erreichbar | behoben, auf der Live-Seite geprüft |
 | P1 | Tabelle `inquiries` wird benutzt, existiert aber nicht | Anfragenliste immer leer | Migration liegt bereit |
 | P1 | Sitemap ohne Fahrzeuge | Schlechte Auffindbarkeit | behoben, getestet |
 | P2 | 800 ms künstlicher Ladebildschirm, 803 KB JavaScript, LCP 6,7–8,5 s | Absprünge auf dem Handy | behoben, gemessen |

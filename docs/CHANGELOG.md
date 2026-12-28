@@ -1,5 +1,13 @@
 # Änderungen
 
+## 28.12.2026: Ruhigere, hellere Gestaltung
+
+Weißer Kopf und Startbereich, mehr Abstand, leichtere Überschriften, runde Ecken, ein flacher Goldton statt Verlauf. Das goldene Ankauf-Band ist jetzt eine dunkle Fläche. Im Startbereich steht das zweite Fahrzeugfoto, weil das erste oft eine Werbemontage mit Text ist.
+
+## 28.12.2026: Reparatur der alten Website (live, `378b981` auf `main`)
+
+Unterseiten öffnen sich wieder direkt statt mit 404. Das Kontaktformular meldete einen Versand, den es nicht gab; es öffnet jetzt WhatsApp oder E-Mail mit fertigem Text. Zurück: diesen Commit rückgängig machen oder in Vercel die vorige Version wählen.
+
 ## 28.12.2026: Abgleich mit dem echten Bestand
 
 Hauptadresse auf www umgestellt, Marken und Rohwerte aus dem Import lesbar gemacht, doppelte Ausstattung aus Beschreibungen entfernt, lange Listen eingeklappt, fehlende Fotos ohne kaputtes Symbol.

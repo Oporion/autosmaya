@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
   other: Object.fromEntries(Object.entries(AGENT_HINTS).map(([k, v]) => [`agent:${k}`, v])),
 };
-export const viewport: Viewport = { themeColor: '#0a0a0b', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#ffffff', width: 'device-width', initialScale: 1 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
