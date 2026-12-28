@@ -2,18 +2,20 @@ import { Menu, Phone, X } from 'lucide-react';
 import Link from 'next/link';
 import { address, business, hoursText } from '@/lib/business.ts';
 import { NavLink, SavedLink } from './client.tsx';
+import { ZeitKnopf } from './Zeit.tsx';
 
 /* eslint-disable @next/next/no-img-element */
 export function Header() {
   return (
     <header className="kopf">
       <div className="kopf-zeile rand">
-        <Link href="/" className="logo" aria-label="Autosmaya, zur Startseite"><img src="/marke/logo-kurz-hell.svg" width={231} height={24} alt="" /><img className="logo-nacht" src="/marke/logo-kurz-dunkel.svg" width={231} height={24} alt="" /></Link>
+        <Link href="/" className="logo" aria-label="Autosmaya, zur Startseite"><img className="nur-tag" src="/marke/logo-kurz-hell.svg" width={231} height={24} alt="" /><img className="nur-nacht" src="/marke/logo-kurz-dunkel.svg" width={231} height={24} alt="" /></Link>
         <nav className="kopf-nav" aria-label="Hauptnavigation">
           <NavLink href="/fahrzeuge">Fahrzeuge</NavLink><NavLink href="/fahrzeugankauf">Auto verkaufen</NavLink>
           <span className="nur-breit"><NavLink href="/service">Service</NavLink><NavLink href="/kontakt">Kontakt</NavLink></span><SavedLink />
         </nav>
         <a className="kopf-tel" href={`tel:${business.mobile.e164}`} data-ereignis="anruf" aria-label={`Anrufen: ${business.mobile.display}`}><Phone size={18} aria-hidden /><span>{business.mobile.display}</span></a>
+        <ZeitKnopf />
         <button className="menue-knopf" type="button" popoverTarget="menue" aria-label="Menü öffnen"><Menu size={24} aria-hidden /></button>
       </div>
       <nav id="menue" popover="auto" aria-label="Menü">

@@ -8,10 +8,3 @@ export const WordReveal = ({ text }: { text: string }) => {
 export const Reel = ({ text }: { text: string }) => (
   <><span className="unsichtbar">{text}</span><span className="rolle" aria-hidden>{[...text].map((c, i) => /\d/.test(c) ? <i key={i} style={{ '--z': Number(c), '--i': i } as React.CSSProperties} /> : <s key={i} data-z={c} />)}</span></>
 );
-
-/** Laufband aus den Marken, die wirklich im Bestand stehen. Läuft nur beim Scrollen, daher keine Pausentaste nötig. Reiner Schmuck. */
-export const BrandBand = ({ brands }: { brands: string[] }) => {
-  if (!brands.length) return null;
-  const row = Array.from({ length: Math.ceil(10 / brands.length) }, () => brands).flat();
-  return <div className="band" aria-hidden><div>{row.map((b, i) => <span key={i}>{b}<i /></span>)}</div></div>;
-};

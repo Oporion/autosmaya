@@ -11,7 +11,7 @@
 | P1 | Messung und Auswertung | hoch | mittel | 0 € | gering | gebaut, Migration fehlt |
 | P1 | Google Business Profile, Bewertungen | sehr hoch | gering | 0 € | gering | Betrieb |
 | P2 | Markdown, API, Suche für Agenten | gering, wachsend | mittel | 0 € | gering | fertig |
-| P2 | Automatischer mobile.de-Abgleich | mittel | mittel | 0 € | mittel | wartet auf laufende Funktion |
+| P2 | Automatischer mobile.de-Abgleich | mittel | mittel | 0 € | mittel | erledigt |
 | P2 | Benachrichtigung bei Suchaufträgen | mittel | mittel | 0 € | Einwilligung nötig | später |
 | P3 | Google-Fahrzeuganzeigen | offen | mittel | Budget | mittel | nach Messung |
 | P3 | CRM, Terminkalender, MCP-Server | gering | hoch | offen | mittel | bei Bedarf |

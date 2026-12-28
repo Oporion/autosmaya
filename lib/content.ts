@@ -1,4 +1,4 @@
-import { address, business, CREDIT_WARNING, hoursText } from './business.ts';
+import { address, business, hoursText } from './business.ts';
 
 export type Faq = { id: string; topic: 'kaufen' | 'verkaufen' | 'kontakt'; question: string; answer: string; keywords: string };
 
@@ -7,16 +7,14 @@ export type Faq = { id: string; topic: 'kaufen' | 'verkaufen' | 'kontakt'; quest
  * wurden bewusst nicht übernommen (docs/OFFENE_PUNKTE.md).
  */
 export const faqs: Faq[] = [
-  { id: 'kauf-ablauf', topic: 'kaufen', question: 'Wie läuft der Fahrzeugkauf ab?', keywords: 'kaufen kauf ablauf kaufprozess auto',
+  { id: 'kauf-ablauf', topic: 'kaufen', question: 'Wie läuft der Fahrzeugkauf ab?', keywords: 'kaufen kauf ablauf kaufprozess',
     answer: 'Sie suchen ein Fahrzeug aus und vereinbaren einen Termin zur Besichtigung und Probefahrt. Passt alles, unterschreiben wir vor Ort einen schriftlichen Kaufvertrag. Eine Anfrage über die Website ist unverbindlich.' },
   { id: 'probefahrt', topic: 'kaufen', question: 'Kann ich eine Probefahrt machen?', keywords: 'probefahrt probe fahren testen termin besichtigung besichtigen besichtigungstermin vereinbaren',
     answer: `Ja, nach Terminvereinbarung. Fragen Sie den Termin direkt beim Fahrzeug an, per WhatsApp oder telefonisch unter ${business.mobile.display}. Bringen Sie bitte Ihren gültigen Führerschein mit.` },
   { id: 'inzahlungnahme', topic: 'kaufen', question: 'Kann ich mein Auto in Zahlung geben?', keywords: 'inzahlungnahme zahlung geben eintauschen altes tauschen',
     answer: 'Ja. Nennen Sie uns in der Anfrage Marke, Modell, Erstzulassung und Kilometerstand Ihres Autos. Den Betrag legen wir nach einer Besichtigung fest.' },
-  { id: 'finanzierung', topic: 'kaufen', question: 'Kann ich ein Fahrzeug finanzieren?', keywords: 'finanzierung finanzieren rate raten kredit bank ratenzahlung',
-    answer: `Ja, wir vermitteln Finanzierungen über Partner. Ob und zu welchen Bedingungen, entscheidet der Kreditgeber. ${CREDIT_WARNING}` },
-  { id: 'zahlung', topic: 'kaufen', question: 'Wie kann ich bezahlen?', keywords: 'bezahlen zahlen überweisung bar barzahlung zahlungsmöglichkeiten zahlungsarten',
-    answer: 'Bei der Übergabe per Banküberweisung oder in bar.' },
+  { id: 'zahlung', topic: 'kaufen', question: 'Wie kann ich bezahlen?', keywords: 'bezahlen zahlen überweisung bar barzahlung zahlungsmöglichkeiten zahlungsarten finanzierung finanzieren rate raten kredit ratenzahlung',
+    answer: 'Bei der Übergabe per Banküberweisung oder in bar. Eine Finanzierung bieten wir nicht an.' },
   { id: 'zulassung', topic: 'kaufen', question: 'Helfen Sie bei der Zulassung?', keywords: 'zulassung anmelden zulassen kennzeichen versicherung überführung',
     answer: 'Auf Wunsch übernehmen wir die Zulassung. Sprechen Sie uns beim Kauf darauf an, dann nennen wir Ihnen Kosten und benötigte Unterlagen.' },
   { id: 'auto-verkaufen', topic: 'verkaufen', question: 'Kauft Autosmaya mein Auto an?', keywords: 'verkaufen ankauf ankaufen loswerden verkauf privat',
@@ -31,7 +29,6 @@ export const faqs: Faq[] = [
 
 export const services = [
   { id: 'inzahlungnahme', title: 'Inzahlungnahme', text: 'Ihr jetziges Auto rechnen wir auf den Kaufpreis an. Den Betrag legen wir nach einer Besichtigung fest.' },
-  { id: 'finanzierung', title: 'Finanzierung', text: 'Wir vermitteln Finanzierungen über Partner. Über Zusage und Bedingungen entscheidet der Kreditgeber.', note: CREDIT_WARNING },
   { id: 'zulassung', title: 'Zulassung', text: 'Auf Wunsch melden wir das Fahrzeug für Sie an. Kosten und Unterlagen nennen wir vorab.' },
 ] as const;
 

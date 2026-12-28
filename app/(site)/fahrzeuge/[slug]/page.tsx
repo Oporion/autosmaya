@@ -7,7 +7,7 @@ import { Gallery } from '@/components/site/Gallery.tsx';
 import { InquiryForm } from '@/components/site/InquiryForm.tsx';
 import { JsonLd } from '@/components/site/JsonLd.tsx';
 import { VehicleGrid } from '@/components/site/VehicleCard.tsx';
-import { address, business, CREDIT_WARNING, SITE_URL, whatsappUrl } from '@/lib/business.ts';
+import { address, business, SITE_URL, whatsappUrl } from '@/lib/business.ts';
 import { breadcrumbs, vehicleSchema } from '@/lib/jsonld.ts';
 import { pageMeta } from '@/lib/meta.ts';
 import { available, findBySlug, getStock } from '@/lib/stock.ts';
@@ -20,8 +20,8 @@ export const generateStaticParams = async () => available(await getStock()).map(
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const v = await findBySlug((await params).slug); if (!v) return { title: 'Fahrzeug nicht gefunden', robots: { index: false } };
   const sold = v.status === 'sold';
-  return pageMeta(v.path, `${v.title} ${v.year}${sold ? ', verkauft' : ` für ${formatPrice(v.price)}`}`,
-    `${v.title}, Erstzulassung ${v.year}, ${formatKm(v.mileage)}${v.fuel ? `, ${v.fuel}` : ''}${v.gearbox ? `, ${v.gearbox}` : ''}. ${sold ? 'Verkauft. Ähnliche Fahrzeuge' : 'Fotos, Daten und Probefahrt'} bei Autosmaya in Dortmund.`,
+  return pageMeta(v.path, `${v.title} ${v.year}${sold ? ', nicht mehr verfügbar' : ` für ${formatPrice(v.price)}`}`,
+    `${v.title}, Erstzulassung ${v.year}, ${formatKm(v.mileage)}${v.fuel ? `, ${v.fuel}` : ''}${v.gearbox ? `, ${v.gearbox}` : ''}. ${sold ? 'Nicht mehr verfügbar. Ähnliche Fahrzeuge' : 'Fotos, Daten und Probefahrt'} bei Autosmaya in Dortmund.`,
     isIndexable(v) ? {} : { robots: { index: false, follow: true } }, v.images[0]);
 }
 
@@ -40,7 +40,7 @@ export default async function Page({ params }: Props) {
         <div className="angebot">
           <h1><span className="marke">{v.brand}</span> {v.model}</h1>
           <ul className="eckdaten">{([[Calendar, `Erstzulassung ${v.year}`], [Gauge, formatKm(v.mileage)], [Zap, v.ps && `${v.kw} kW (${v.ps} PS)`], [Fuel, v.fuel], [Cog, v.gearbox]] as const).filter(([, t]) => t).slice(0, 4).map(([Icon, t]) => <li key={t}><Icon size={20} aria-hidden />{t}</li>)}</ul>
-          {sold ? <div className="hinweis"><h2>Dieses Fahrzeug ist verkauft.</h2><p>{similar.length > 0 ? <><a href="#aehnlich">Ähnliche Fahrzeuge</a> stehen weiter unten.</> : <Link href="/fahrzeuge">Zum aktuellen Bestand</Link>}</p></div> : <>
+          {sold ? <div className="hinweis"><h2>Dieses Fahrzeug ist nicht mehr verfügbar.</h2><p>{similar.length > 0 ? <><a href="#aehnlich">Ähnliche Fahrzeuge</a> stehen weiter unten.</> : <Link href="/fahrzeuge">Zum aktuellen Bestand</Link>}</p></div> : <>
             <p className="preis">{formatPrice(v.price)}</p><p className="klein">{v.taxNote}</p>
             <div className="knoepfe voll"><a className="knopf gold" href="#anfrage">Probefahrt anfragen</a><a className="knopf umriss" href={wa} target="_blank" rel="noopener" data-ereignis="whatsapp" data-fahrzeug={id}><MessageCircle size={20} aria-hidden />WhatsApp</a><a className="knopf umriss" href={`tel:${business.mobile.e164}`} data-ereignis="anruf" data-fahrzeug={id}><Phone size={20} aria-hidden />{business.mobile.display}</a></div>
           </>}
@@ -56,8 +56,8 @@ export default async function Page({ params }: Props) {
         {v.features.length > 0 && <section><h2>Ausstattung</h2><div><ul className="ausstattung">{v.features.slice(0, 24).map((f) => <li key={f}>{f}</li>)}</ul>
           {v.features.length > 24 && <details className="mehr"><summary>{v.features.length - 24} weitere anzeigen</summary><ul className="ausstattung">{v.features.slice(24).map((f) => <li key={f}>{f}</li>)}</ul></details>}</div></section>}
         {v.description && <section><h2>Beschreibung</h2><div className="freitext">{v.description}</div></section>}
-        {!sold && <section id="anfrage" className="anfrage"><div><h2>Anfrage zum {v.title}</h2><p>Probefahrt, Besichtigung oder eine Frage: Wir melden uns bei Ihnen.</p><p className="klein">Finanzierung ist über Partner möglich. <strong className="warnung">{CREDIT_WARNING}</strong></p></div>
-          <InquiryForm kinds={['probefahrt', 'frage', 'inzahlungnahme', 'finanzierung', 'rueckruf']} vehicle={{ id, title: v.title }} /></section>}
+        {!sold && <section id="anfrage" className="anfrage"><div><h2>Anfrage zum {v.title}</h2><p>Probefahrt, Besichtigung oder eine Frage: Wir melden uns bei Ihnen.</p></div>
+          <InquiryForm kinds={['probefahrt', 'frage', 'inzahlungnahme', 'rueckruf']} vehicle={{ id, title: v.title }} /></section>}
       </div>
       {similar.length > 0 && <section className="rand abschnitt" id="aehnlich"><h2>Ähnliche Fahrzeuge</h2><VehicleGrid vehicles={similar} /></section>}
       {!sold && <div className="kontaktleiste"><a className="knopf umriss" href={`tel:${business.mobile.e164}`} data-ereignis="anruf" data-fahrzeug={id}><Phone size={20} aria-hidden />Anrufen</a><a className="knopf umriss" href={wa} target="_blank" rel="noopener" data-ereignis="whatsapp" data-fahrzeug={id}><MessageCircle size={20} aria-hidden />WhatsApp</a><a className="knopf gold" href="#anfrage">Anfragen</a></div>}

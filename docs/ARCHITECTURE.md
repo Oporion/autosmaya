@@ -1,7 +1,8 @@
 # Architektur
 
 ```
-mobile.de ──Import von Hand──▶ Verwaltung (/admin) ──▶ Supabase (Postgres, Dateien, Anmeldung)
+mobile.de ──stündlich, Funktion bestand-abgleich──────▶ Supabase (Postgres, Dateien, Anmeldung)
+          ──Import von Hand──▶ Verwaltung (/admin) ──▶      │
                                       │ nach dem Speichern: Zwischenspeicher leeren
                                       ▼
                               lib/stock.ts + lib/vehicle.ts   (eine Quelle, feste Spaltenliste)
@@ -27,7 +28,7 @@ mobile.de ──Import von Hand──▶ Verwaltung (/admin) ──▶ Supabase 
 - **Datenbankausfall:** Die letzte gute Fassung bleibt sichtbar. Ist gar nichts zwischengespeichert, erscheint ein ehrlicher Hinweis mit Telefonnummer. Fahrzeugseiten melden dann einen Serverfehler und nie „gelöscht“. Beides getestet.
 - **Feste Spaltenliste:** Kommt später ein Einkaufspreis in die Tabelle, wird er nicht veröffentlicht.
 - **Anfragen schreibt nur der Server.** Auf Vercel über die Supabase-Funktion `website`, ohne kopierten Schlüssel. Bei einem Fehler zeigt das Formular WhatsApp und Telefon, nie einen falschen Erfolg.
-- **mobile.de:** bleibt der bestehende Import. Automatischer Abgleich ist möglich, sobald die laufende Funktion im Repository liegt. Fremde Inserate werden nicht ausgelesen.
+- **mobile.de:** Die Datenbank startet stündlich `bestand-abgleich` (Regeln oben in `abgleich.ts`). Offline geht ein Auto nur, wenn es in der Liste fehlt und mobile.de das Inserat als gelöscht meldet. Bei Fehlern oder leerer Liste ändert sich nichts. Von Hand angelegte und von Hand verkaufte Autos bleiben unberührt, Preisänderungen werden nicht übernommen. Jeder Lauf steht in `abgleich_protokoll`. Fremde Inserate werden nicht ausgelesen.
 - **Erweiterbar:** API und OpenAPI-Beschreibung erlauben später CRM, weitere Portale oder einen MCP-Server, ohne die Website umzubauen.
 
 ## Umgebungsvariablen

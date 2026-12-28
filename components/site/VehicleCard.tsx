@@ -1,19 +1,20 @@
 import Link from 'next/link';
 import { ViewTransition } from 'react';
+import { cutoutOf } from '@/lib/freisteller.ts';
 import { formatPrice, isNew, keyFacts, type Vehicle } from '@/lib/vehicle.ts';
 import { CardPhotos } from './CardPhotos.tsx';
 import { SaveButton } from './client.tsx';
 
 export function VehicleCard({ v, priority, shared = true, sizes = '(min-width: 1200px) 30vw, (min-width: 720px) 45vw, 92vw' }: { v: Vehicle; priority?: boolean; shared?: boolean; sizes?: string }) {
   const short = v.id.slice(0, 8); const [year, km, ...rest] = keyFacts(v);
-  const image = <CardPhotos images={v.images} priority={priority} sizes={sizes} />;
+  const image = <CardPhotos images={v.images} cut={cutoutOf(v.id)} priority={priority} sizes={sizes} />;
   return (
     <article className="karte">
       <Link href={v.path} className="karte-link">
         {shared ? <ViewTransition name={`fahrzeug-${short}`}>{image}</ViewTransition> : image}
         <h3>{v.title}</h3>
-        <p className="karte-daten">{year}, {km}{rest.length > 0 && <><br />{rest.join(', ')}</>}{v.damaged && <><br />Unfallfahrzeug</>}</p>
-        <p className="karte-preis">{formatPrice(v.price)}</p>
+        <div className="karte-fuss"><p className="karte-daten">{year}, {km}{rest.length > 0 && <><br />{rest.join(', ')}</>}{v.damaged && <><br />Unfallfahrzeug</>}</p>
+        <p className="karte-preis">{formatPrice(v.price)}</p></div>
       </Link>
       {isNew(v) && <span className="karte-neu">Neu im Bestand</span>}
       <SaveButton id={short} title={v.title} />

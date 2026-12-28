@@ -5,7 +5,7 @@
 | Probefahrt anfragen | jede Fahrzeugseite | Name, ein Kontaktweg, Wunschtermin |
 | WhatsApp mit Fahrzeug, Preis, Nummer und Link | jede Fahrzeugseite | ein Tipp |
 | Anruf | überall, mobil in fester Leiste | ein Tipp |
-| Frage, Rückruf, Inzahlungnahme, Finanzierung | dasselbe Formular, Auswahl oben | 2–6 Felder |
+| Frage, Rückruf, Inzahlungnahme | dasselbe Formular, Auswahl oben | 2–6 Felder |
 | Auto verkaufen | Navigation, Startseite, eigene Seite | 4 Pflichtfelder, Fotos freiwillig |
 | Suchauftrag | wenn kein Fahrzeug passt | Suche ist schon ausgefüllt |
 | Merken, vergleichen, teilen | Karte und Fahrzeugseite | ohne Konto |

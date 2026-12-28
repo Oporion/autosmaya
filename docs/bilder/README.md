@@ -1,5 +1,7 @@
 # Bilder in diesem Ordner
 
+`aktuell/` zeigt die Tag- und Nachtansicht mit dem echten Bestand vom 28.12.2026. Alles andere sind frühere Fassungen:
+
 Aufnahmen der alten und neuen Website mit **Testdaten**. Fahrzeuge, Preise und Kilometerstände sind keine echten Angebote. Bei der alten Startseite fehlt das Hintergrundfoto, weil der fremde Bildserver in der Testumgebung gesperrt war.
 
 Fotos aus dem Datensatz Open Images, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), verkleinert und beschnitten:

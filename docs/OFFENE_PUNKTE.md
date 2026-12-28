@@ -8,10 +8,10 @@
 | 4 | Umsatzsteuer-ID oder Wirtschafts-ID im Impressum, falls vorhanden | Inhaber | Livegang |
 | 5 | Impressum, Datenschutz, AGB prüfen lassen, besonders Haftung und Gewährleistung | Anwalt | Livegang |
 | 6 | EU-Gewährleistungslabel: amtliche Grafik besorgen und Einsatz klären | Anwalt | Livegang |
-| 7 | Bestand abgleichen: In der Datenbank stehen 5 verfügbare Autos, letzter Zugang 04.09.2026 | Betrieb | Livegang |
+| 7 | erledigt am 28.12.2026: Bestand kommt stündlich von mobile.de. Der GLC 300 fehlt noch, sein Inserat hat keine Fotos | Betrieb | – |
 | 8 | Steuerstatus je Fahrzeug eintragen | Betrieb | – |
-| 9 | Garantie, HU-Zusage, Finanzierungspartner: nur mit Nachweis wieder aufnehmen | Inhaber | – |
+| 9 | Garantie und HU-Zusage nur mit Nachweis wieder aufnehmen | Inhaber | – |
 | 10 | KI-Training erlauben oder ablehnen (`AI_TRAINING`) | Inhaber | – |
-| 11 | Laufende mobile.de-Funktion ins Repository holen | Technik | automatischer Abgleich |
-| 12 | Fotos liegen bei mobile.de, bei einem verkauften Auto ist das Titelfoto dort schon gelöscht: vor dem Löschen eines Inserats in die Verwaltung hochladen | Betrieb | – |
+| 11 | Laufende mobile.de-Funktion ins Repository holen, Zugangsdaten vorher in einen geschützten Speicher legen | Technik | – |
+| 12 | erledigt am 28.12.2026: Fotos liegen im eigenen Speicher. Nur die 9 Fotos des verkauften Tiguan hatte mobile.de schon gelöscht | – | – |
 | 13 | Vercel-Tarif für gewerbliche Nutzung prüfen | Inhaber | – |

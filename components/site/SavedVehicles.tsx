@@ -10,7 +10,7 @@ import { CarImage } from './CarImage.tsx';
 type V = ReturnType<typeof publicVehicle>;
 type Entry = V | 'weg' | 'fehler';
 const rows: [string, (v: V) => string | null][] = [
-  ['Preis', (v) => (v.availability === 'sold' ? 'Verkauft' : formatPrice(v.price.amount))], ['Erstzulassung', (v) => String(v.firstRegistrationYear)], ['Kilometerstand', (v) => formatKm(v.mileageKm)],
+  ['Preis', (v) => (v.availability === 'sold' ? 'Nicht mehr verfügbar' : formatPrice(v.price.amount))], ['Erstzulassung', (v) => String(v.firstRegistrationYear)], ['Kilometerstand', (v) => formatKm(v.mileageKm)],
   ['Leistung', (v) => (v.powerPs ? `${v.powerKw} kW (${v.powerPs} PS)` : null)], ['Kraftstoff', (v) => v.fuel], ['Getriebe', (v) => v.gearbox], ['Farbe', (v) => v.color],
   ...['Hauptuntersuchung', 'Vorbesitzer', 'Unfall'].map((l): [string, (v: V) => string | null] => [l, (v) => v.condition.find((c) => c.label === l)?.value ?? null]),
 ];

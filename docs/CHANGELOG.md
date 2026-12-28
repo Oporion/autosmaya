@@ -1,5 +1,19 @@
 # Änderungen
 
+## 28.12.2026: Stündlicher Abgleich mit mobile.de
+
+Neue Funktion `bestand-abgleich`, jede Stunde um :07 von der Datenbank gestartet. Fehlende Inserate werden angelegt, beendete Inserate gehen offline und bleiben in der Galerie, alle Fotos werden in den eigenen Speicher kopiert. Der erste Lauf hat 5 Fahrzeuge angelegt. 5 ältere ohne Inserat gingen offline. Ausschalten: `select cron.unschedule('bestand-abgleich');`
+
+Die Galerie zeigt jetzt auch Autos, die nicht mehr verfügbar sind. Statt „verkauft“ heißt es „nicht mehr verfügbar“, weil ein beendetes Inserat kein Verkauf sein muss.
+
+## 28.12.2026: Finanzierung entfernt
+
+Autosmaya bietet keine Finanzierung an. Kachel, Frage, Formularauswahl und Hinweise sind weg.
+
+## 28.12.2026: Tag- und Nachtansicht
+
+Tagsüber ein helles Studio, von 19 bis 7 Uhr (Dortmunder Zeit) ein dunkler Showroom mit Lichtrahmen und Modellname. Umschalten mit Sonne oder Mond in der Kopfzeile. Freigestellte Autos fahren auf der Bühne herein und hinaus.
+
 ## 28.12.2026: Bewegung und neue Startseite
 
 Dunkle Bühne mit wechselnden Autos, Karten zum Durchblättern, Bewegung beim Scrollen, große Schrift. Vorschaubilder beim Teilen, IndexNow, mehr strukturierte Daten.

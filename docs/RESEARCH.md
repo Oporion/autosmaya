@@ -36,7 +36,7 @@ Für die feste Kontaktleiste auf dem Handy gibt es keinen unabhängigen Beleg. S
 | Thema | Stand | Quelle |
 |---|---|---|
 | Gewährleistungslabel der EU seit 27.09.2026, amtliche Grafik unverändert | gilt auch für Gebrauchtwaren; ob es auf einer reinen Informationsseite Pflicht ist, ist offen | [IHK Osnabrück](https://www.ihk.de/osnabrueck/recht-und-fair-play/aktuelles/garantien-und-gewaehrleistung-informationspflichten9-7140628), [VO (EU) 2025/1960](https://eur-lex.europa.eu/eli/reg_impl/2025/1960/oj/deu) |
-| Kreditwarnung seit 20.11.2026: „Achtung! Kreditaufnahme kostet Geld“ | steht neben jeder Finanzierungsaussage | [Anhang UWG Nr. 23e](https://www.gesetze-im-internet.de/uwg_2004/anhang.html) |
+| Kreditwarnung seit 20.11.2026: „Achtung! Kreditaufnahme kostet Geld“ | nicht nötig, Autosmaya bietet keine Finanzierung an | [Anhang UWG Nr. 23e](https://www.gesetze-im-internet.de/uwg_2004/anhang.html) |
 | Gewährleistung zwei Jahre; Verkürzung auf ein Jahr nur gesondert und ausdrücklich | falsche AGB-Klausel entfernt | [§ 476 BGB](https://www.gesetze-im-internet.de/bgb/__476.html) |
 | Differenzbesteuerung: „inkl. MwSt.“ genügt nicht | Steuerfeld je Fahrzeug | [OLG Hamburg, 15 U 44/19](https://www.it-recht-kanzlei.de/olg-hamburg-differenzbesteuerung-hinweis.html) |
 | Bewertungen nur mit Angabe, ob und wie sie geprüft sind | keine Bewertungen eingebunden | [§ 5b Abs. 3 UWG](https://www.gesetze-im-internet.de/uwg_2004/anhang.html) |

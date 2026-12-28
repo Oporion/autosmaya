@@ -4,7 +4,9 @@ Website und Verwaltung des Autohandels Autosmaya in Dortmund. Next.js, Supabase,
 
 ## Für den Betrieb
 
-**Fahrzeug einstellen:** `/admin` öffnen, anmelden, Fahrzeug anlegen oder aus mobile.de übernehmen, speichern. Die Website ist sofort aktuell.
+**Bestand:** Inserate von mobile.de kommen stündlich von selbst. Beendete Inserate gehen offline und bleiben in der Galerie.
+
+**Fahrzeug von Hand einstellen:** `/admin` öffnen, anmelden, Fahrzeug anlegen oder aus mobile.de übernehmen, speichern. Die Website ist sofort aktuell.
 
 Wichtig für Anfragen: mindestens 15 Fotos, Erstzulassung, Kilometer, Kraftstoff, Getriebe, Leistung, HU, Vorbesitzer, Umsatzsteuer, bekannte Mängel. Was leer bleibt, zeigt die Website nicht an. Nach einem mobile.de-Import alle Felder kurz prüfen.
 

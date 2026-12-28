@@ -27,6 +27,7 @@ test('Fragen aus dem Briefing', () => {
   assert.equal(a('Wie kann ich einen Besichtigungstermin vereinbaren?').answers[0].question, 'Kann ich eine Probefahrt machen?');
   assert.match(a('Wo befindet sich das Unternehmen?').answers[0].answer, /Aplerbecker Straße 351/);
   assert.equal(a('Welche Audi habt ihr?').total, 0);
+  assert.match(a('Kann ich ein Auto finanzieren?').answers[0].answer, /Finanzierung bieten wir nicht an/);
   assert.match(answerMarkdown(a('Verkaufen Sie Elefanten?')), /Kauft Autosmaya|keine Angabe/);
   assert.match(answerMarkdown(a('Wie hoch ist der Eiffelturm')), /keine Angabe/);
 });
@@ -34,7 +35,7 @@ test('Markdown: Freitext kann keine Struktur einschleusen, verkaufte fehlen im B
   const md = vehicleMarkdown(all.find((v) => v.model === 'Corsa')!, all);
   assert.ok(!md.includes('<script>')); assert.ok(!/^# Kein Titel/m.test(md));
   const list = stockMarkdown(all); assert.ok(!list.includes('118i')); assert.ok(list.includes('6.200 €'));
-  assert.match(vehicleMarkdown(all.find((v) => v.model === '118i')!, all), /Verfügbarkeit: verkauft/);
+  assert.match(vehicleMarkdown(all.find((v) => v.model === '118i')!, all), /Verfügbarkeit: nicht mehr verfügbar/);
 });
 test('Anfrage: ein Kontaktweg genügt, Unsinn wird abgelehnt', () => {
   const ok = (d: object) => inquirySchema.safeParse({ kind: 'frage', name: 'Test Person', kontakt: '0151 2345678', ...d }).success;

@@ -38,7 +38,7 @@ test('Verkauft, gelöscht, falscher Slug, alte Adressen', async ({ request }) =>
   const get = (p: string) => request.get(p, { maxRedirects: 0 });
   const map = await (await request.get('/sitemap.xml')).text(); expect((map.match(/<loc>/g) ?? []).length).toBe(18); expect(map).not.toContain('118i');
   const sold = await (await get('/fahrzeuge/bmw-118i-x-' + (await soldId(request, '118i')))); expect(sold.status()).toBe(308);
-  const page = await (await request.get(sold.headers()['location'])).text(); expect(page).toContain('Dieses Fahrzeug ist verkauft.'); expect(page).toContain('SoldOut'); expect(page).not.toContain('id="anfrage"');
+  const page = await (await request.get(sold.headers()['location'])).text(); expect(page).toContain('Dieses Fahrzeug ist nicht mehr verfügbar.'); expect(page).toContain('SoldOut'); expect(page).not.toContain('id="anfrage"');
   expect((await get('/fahrzeuge/x-00000000')).status()).toBe(404); expect((await get('/irgendwas')).status()).toBe(404);
   for (const [a, b] of [['/showroom', '/fahrzeuge'], ['/contact', '/kontakt'], ['/faq', '/haeufige-fragen'], ['/gallery', '/galerie'], ['/legal', '/impressum']]) { const r = await get(a); expect(r.status()).toBe(301); expect(r.headers()['location']).toBe(b); }
   expect((await get('/car/00000000-0000-0000-0000-000000000000')).status()).toBe(410);

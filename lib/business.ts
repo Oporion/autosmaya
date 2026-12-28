@@ -39,8 +39,6 @@ export const address = `${business.street}, ${business.postalCode} ${business.ci
 const hour = (t: string) => t.replace(/^0/, '').replace(':00', '');
 export const hoursText = business.hours.map((h) => `${h.label} ${hour(h.opens)}–${hour(h.closes)} Uhr`);
 
-/** Pflichthinweis neben jeder Werbung für Finanzierung (UWG-Anhang Nr. 23e, seit 20.11.2026). */
-export const CREDIT_WARNING = 'Achtung! Kreditaufnahme kostet Geld.';
 
 export const whatsappUrl = (text: string) =>
   `https://wa.me/${business.mobile.e164.slice(1)}?text=${encodeURIComponent(text)}`;

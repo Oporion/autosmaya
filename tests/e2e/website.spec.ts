@@ -4,13 +4,15 @@ import { expect, test, type Page } from '@playwright/test';
 const MOCK = 'http://127.0.0.1:54331'; const SLK = '/fahrzeuge/mercedes-benz-slk-200-2016-b2e1d4c3';
 const state = async () => (await fetch(`${MOCK}/__state`)).json() as Promise<{ inquiries: Record<string, unknown>[]; events: Record<string, string>[]; uploads: { path: string; bytes: number; type: string }[] }>;
 let ip = 0;
-test.beforeEach(async ({ context }, info) => { await context.setExtraHTTPHeaders({ 'x-real-ip': `10.${info.parallelIndex}.${info.project.name === 'mobil' ? 1 : 2}.${++ip}` }); });
+// Die Ansicht hängt an der Uhrzeit. Für gleiche Ergebnisse zu jeder Tageszeit wird sie festgelegt.
+const ansicht = (z: string) => { if (!sessionStorage.getItem('ansicht')) sessionStorage.setItem('ansicht', z); };
+test.beforeEach(async ({ context }, info) => { if (!info.title.startsWith('Uhrzeit')) await context.addInitScript(ansicht, info.title.endsWith('(Nacht)') ? 'nacht' : 'tag'); await context.setExtraHTTPHeaders({ 'x-real-ip': `10.${info.parallelIndex}.${info.project.name === 'mobil' ? 1 : 2}.${++ip}` }); });
 const noOverflow = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 
-for (const path of ['/', '/fahrzeuge', '/fahrzeuge?marke=Audi', SLK, '/fahrzeugankauf', '/service', '/kontakt', '/haeufige-fragen', '/merkliste', '/galerie', '/impressum', '/datenschutz', '/agb', '/admin/login'])
-  test(`WCAG-Prüfung, Konsole und Breite: ${path}`, async ({ page }) => {
+for (const zeit of ['Tag', 'Nacht']) for (const path of ['/', '/fahrzeuge', '/fahrzeuge?marke=Audi', SLK, '/fahrzeugankauf', '/service', '/kontakt', '/haeufige-fragen', '/merkliste', '/galerie', '/impressum', '/datenschutz', '/agb', '/admin/login'])
+  test(`WCAG-Prüfung, Konsole und Breite: ${path} (${zeit})`, async ({ page }) => {
     const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-    await page.goto(path, { waitUntil: 'networkidle' });
+    await page.goto(path, { waitUntil: 'networkidle' }); if (!path.startsWith('/admin')) await expect(page.locator('html')).toHaveAttribute('data-zeit', zeit.toLowerCase());
     const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
     expect(r.violations.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([]);
     await noOverflow(page); expect(errors).toEqual([]);
@@ -116,7 +118,7 @@ test('Verwaltung: Schutz, Anmeldung, Anfrage bearbeiten, Auswertung', async ({ p
 
 test('Bühne: wechselt per Klick, hält auf Wunsch an und läuft bei „Bewegung reduzieren“ nicht von allein', async ({ page }) => {
   await page.goto('/'); const pick = page.getByRole('list', { name: 'Fahrzeug auswählen' }).getByRole('button'); const sign = page.locator('.buehne-schild');
-  const first = await sign.getAttribute('href'); await pick.nth(1).click(); await expect(pick.nth(1)).toHaveAttribute('aria-pressed', 'true'); await expect(sign).not.toHaveAttribute('href', first!);
+  const link = sign.getByRole('link', { name: 'Dieses Auto ansehen' }); const first = await link.getAttribute('href'); await pick.nth(1).click(); await expect(pick.nth(1)).toHaveAttribute('aria-pressed', 'true'); await expect(link).not.toHaveAttribute('href', first!);
   // Die Ziffernrolle zeigt nebeneinander genau so viele Zeichen wie der echte Preis.
   const price = (await sign.locator('.unsichtbar').textContent())!; const parts = await sign.locator('.rolle > *').evaluateAll((l) => l.map((e) => e.getBoundingClientRect()).map((r) => [r.left, r.top, r.width])); expect(parts).toHaveLength(price.length);
   expect(parts.every(([x, y, w], i) => w > 0 && y === parts[0][1] && (i === 0 || x > parts[i - 1][0]))).toBe(true);
@@ -129,4 +131,19 @@ test('Vorschaubild und Fragen sind für Suchmaschinen ausgezeichnet', async ({ r
   const home = await (await request.get('/')).text(); const image = home.match(/property="og:image" content="([^"]+)"/)?.[1]; expect(image).toContain('/marke/teilen.png');
   expect((await request.get(image!.replace(/^https?:\/\/[^/]+/, baseURL!))).status()).toBe(200);
   expect(await (await request.get('/haeufige-fragen')).text()).toContain('"FAQPage"');
+});
+
+test('Uhrzeit in Dortmund bestimmt Tag- oder Nachtansicht, der Knopf geht vor', async ({ page }) => {
+  const html = page.locator('html');
+  for (const [at, want] of [['2027-01-15T17:59:00Z', 'tag'], ['2027-01-15T18:00:00Z', 'nacht'], ['2027-07-15T04:59:00Z', 'nacht'], ['2027-07-15T05:00:00Z', 'tag']]) {
+    await page.clock.setFixedTime(at); await page.goto('/kontakt'); await expect(html).toHaveAttribute('data-zeit', want);
+  }
+  await page.getByRole('button', { name: 'Nachtansicht einschalten' }).click(); await expect(html).toHaveAttribute('data-zeit', 'nacht');
+  await page.reload(); await expect(html).toHaveAttribute('data-zeit', 'nacht'); await expect(page.getByRole('button', { name: 'Tagansicht einschalten' })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('link', { name: 'Fahrzeuge' }).click(); await expect(page).toHaveURL('/fahrzeuge'); await expect(html).toHaveAttribute('data-zeit', 'nacht');
+});
+
+test('Galerie zeigt auch Autos, die offline sind; der Bestand nicht', async ({ page }) => {
+  await page.goto('/galerie'); const alt = page.locator('section', { has: page.getByRole('heading', { name: 'Nicht mehr verfügbar' }) }); await expect(alt.getByRole('link', { name: /118i/ })).toBeVisible();
+  await page.goto('/fahrzeuge'); await expect(page.getByRole('link', { name: /118i/ })).toHaveCount(0);
 });

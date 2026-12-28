@@ -9,5 +9,5 @@ test('Bestand in einem Satz: keiner, einer, mehrere, gleicher Preis', () => {
 });
 test('Fahrzeugsatz nennt nur vorhandene Angaben und keinen Preis bei verkauft', () => {
   const s = carSentence(car(7499), 'Autosmaya in Dortmund'); assert.doesNotMatch(s, /undefined|kW/); assert.match(s, /7\.499 € bei Autosmaya in Dortmund\.$/);
-  const sold = carSentence(car(7499, { status: 'sold', kw: 81, ps: 110 }), 'x'); assert.match(sold, /81 kW \(110 PS\): verkauft\.$/); assert.doesNotMatch(sold, /7\.499/);
+  const sold = carSentence(car(7499, { status: 'sold', kw: 81, ps: 110 }), 'x'); assert.match(sold, /81 kW \(110 PS\): nicht mehr verfügbar\.$/); assert.doesNotMatch(sold, /7\.499/);
 });

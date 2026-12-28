@@ -1,5 +1,5 @@
 /** Markdown-Fassung der Website. Nutzt dieselben Daten wie die HTML-Seiten; keine eigenen Aussagen. */
-import { address, business, CREDIT_WARNING, hoursText, SITE_URL } from './business.ts';
+import { address, business, hoursText, SITE_URL } from './business.ts';
 import { faqs, services } from './content.ts';
 import { legal } from './legal.ts';
 import { applyFilters, describeFilters, type Filters } from './search.ts';
@@ -24,8 +24,8 @@ export const vehicleLine = (v: Vehicle) =>
 export function vehicleFaq(v: Vehicle): { question: string; answer: string }[] {
   const sold = v.status === 'sold';
   return [
-    { question: 'Was kostet dieses Fahrzeug?', answer: sold ? 'Das Fahrzeug ist verkauft.' : `${formatPrice(v.price)}. ${v.taxNote}.` },
-    { question: 'Ist dieses Fahrzeug noch verfügbar?', answer: sold ? 'Nein, es ist verkauft.' : 'Ja, es ist im Bestand als verfügbar eingetragen. Reserviert ist es erst nach Absprache.' },
+    { question: 'Was kostet dieses Fahrzeug?', answer: sold ? 'Das Fahrzeug ist nicht mehr verfügbar.' : `${formatPrice(v.price)}. ${v.taxNote}.` },
+    { question: 'Ist dieses Fahrzeug noch verfügbar?', answer: sold ? 'Nein.' : 'Ja, es ist im Bestand als verfügbar eingetragen. Reserviert ist es erst nach Absprache.' },
     ...(v.features.length ? [{ question: 'Welche Ausstattung hat das Fahrzeug?', answer: `${v.features.join(', ')}.` }] : []),
     ...(sold ? [] : [
       { question: 'Kann ich eine Probefahrt vereinbaren?', answer: faqs.find((f) => f.id === 'probefahrt')!.answer },
@@ -37,7 +37,7 @@ export function vehicleFaq(v: Vehicle): { question: string; answer: string }[] {
 export function vehicleMarkdown(v: Vehicle, all: Vehicle[]): string {
   const similar = similarTo(v, all, 3);
   return doc(v.path, esc(`${v.title} (${v.year})`), [
-    [`- Preis: ${v.status === 'sold' ? 'verkauft' : formatPrice(v.price)}`, `- Verfügbarkeit: ${v.status === 'sold' ? 'verkauft' : 'verfügbar'}`,
+    [`- Preis: ${v.status === 'sold' ? 'nicht mehr verfügbar' : formatPrice(v.price)}`, `- Verfügbarkeit: ${v.status === 'sold' ? 'nicht mehr verfügbar' : 'verfügbar'}`,
       v.status === 'available' && `- Steuer: ${v.taxNote}`, `- Fahrzeugnummer: ${v.id.slice(0, 8)}`, `- Letzte Änderung am Datensatz: ${formatDate(v.updatedAt)}`].filter(Boolean).join('\n'),
     `## Fahrzeugdaten\n\n${bullets(v.facts)}`,
     v.condition.length > 0 && `## Zustand\n\n${bullets(v.condition)}`,
@@ -63,7 +63,7 @@ export function stockMarkdown(all: Vehicle[], filters: Filters = {}, query = '')
 export const outageMarkdown = () => `# Fahrzeugbestand\n\nDer Bestand ist gerade nicht abrufbar. Bitte später erneut versuchen oder anrufen: ${business.mobile.display}.\n`;
 
 const faqList = (items = faqs) => items.map((f) => `### ${f.question}\n\n${f.answer}`).join('\n\n');
-const serviceList = () => services.map((s) => `- **${s.title}:** ${s.text}${'note' in s ? ` ${s.note}` : ''}`).join('\n');
+const serviceList = () => services.map((s) => `- **${s.title}:** ${s.text}$`).join('\n');
 
 /** Alle Seiten ohne Fahrzeugbezug sowie Startseite und Bestand. */
 export function pageMarkdown(path: string, all: Vehicle[]): string | undefined {
@@ -86,7 +86,7 @@ export function llmsTxt(all: Vehicle[], ok: boolean): string {
 
 > Gebrauchtwagenhändler in ${business.city}: Verkauf, Ankauf und Inzahlungnahme.${ok ? ` Derzeit ${n} verfügbare Fahrzeuge.` : ''} Adresse: ${address}. Telefon: ${business.mobile.display}.
 
-Jede Seite gibt es auch als Markdown: \`.md\` an die Adresse hängen oder \`Accept: text/markdown\` senden. Preise und Verfügbarkeit stammen aus der Bestandsverwaltung und sind höchstens etwa fünf Minuten alt. Anfragen sind unverbindlich; online kann nichts gekauft oder reserviert werden. ${CREDIT_WARNING}
+Jede Seite gibt es auch als Markdown: \`.md\` an die Adresse hängen oder \`Accept: text/markdown\` senden. Preise und Verfügbarkeit stammen aus der Bestandsverwaltung und sind höchstens etwa fünf Minuten alt. Anfragen sind unverbindlich; online kann nichts gekauft oder reserviert werden.
 
 ## Fahrzeuge
 
@@ -98,7 +98,7 @@ Jede Seite gibt es auch als Markdown: \`.md\` an die Adresse hängen oder \`Acce
 
 - [Kontakt und Öffnungszeiten](${abs('/kontakt.md')})
 - [Auto verkaufen](${abs('/fahrzeugankauf.md')}): Ankauf von Privatpersonen
-- [Service](${abs('/service.md')}): Inzahlungnahme, Finanzierung, Zulassung
+- [Service](${abs('/service.md')}): Inzahlungnahme, Zulassung
 - [Häufige Fragen](${abs('/haeufige-fragen.md')})
 
 ## Optional

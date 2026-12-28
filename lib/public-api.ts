@@ -22,7 +22,7 @@ export const openapi = () => ({
       query('sort', 'string', 'Sortierung', { enum: ['neu', 'preis', 'preis-ab', 'km', 'baujahr'] })],
       responses: { 200: { description: 'Treffer', content: { 'application/json': { schema: { type: 'object', properties: { total: { type: 'integer' }, vehicles: { type: 'array', items: { type: 'object' } } } } } } }, 503: { description: 'Bestand nicht abrufbar' } } } },
     '/api/fahrzeuge/{id}': { get: { operationId: 'getVehicle', summary: 'Ein Fahrzeug mit allen Angaben', parameters: [{ name: 'id', in: 'path', required: true, description: 'Achtstellige Fahrzeugnummer', schema: { type: 'string', pattern: '^[0-9a-f]{8}$' } }],
-      responses: { 200: { description: 'Fahrzeug, auch wenn verkauft (availability: sold)' }, 404: { description: 'Unbekannt' }, 503: { description: 'Bestand nicht abrufbar' } } } },
+      responses: { 200: { description: 'Fahrzeug, auch wenn nicht mehr verfügbar (availability: sold)' }, 404: { description: 'Unbekannt' }, 503: { description: 'Bestand nicht abrufbar' } } } },
     '/.well-known/search': { get: { operationId: 'askWebsite', summary: 'Frage in natürlicher Sprache zu Bestand oder Unternehmen', parameters: [{ ...query('q', 'string', 'Frage'), required: true }], responses: { 200: { description: 'Markdown, oder JSON bei Accept: application/json' } } } },
   },
 });

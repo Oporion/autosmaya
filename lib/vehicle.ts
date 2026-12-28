@@ -152,11 +152,11 @@ export function stockSummary(cars: Vehicle[]): string {
 }
 /** Ein Fahrzeug in einem Satz. */
 export const carSentence = (v: Vehicle, place: string): string =>
-  `${v.title}, Erstzulassung ${v.year}, ${formatKm(v.mileage)}${v.fuel ? `, ${v.fuel}` : ''}${v.gearbox ? `, ${v.gearbox}` : ''}${v.ps ? `, ${v.kw} kW (${v.ps} PS)` : ''}: ${v.status === 'sold' ? 'verkauft' : `für ${formatPrice(v.price)} bei ${place}`}.`;
+  `${v.title}, Erstzulassung ${v.year}, ${formatKm(v.mileage)}${v.fuel ? `, ${v.fuel}` : ''}${v.gearbox ? `, ${v.gearbox}` : ''}${v.ps ? `, ${v.kw} kW (${v.ps} PS)` : ''}: ${v.status === 'sold' ? 'nicht mehr verfügbar' : `für ${formatPrice(v.price)} bei ${place}`}.`;
 
 const DAY = 86_400_000;
 export const isNew = (v: Vehicle, now = Date.now()) => v.status === 'available' && now - Date.parse(v.createdAt) < 7 * DAY;
-/** Verkaufte Fahrzeuge bleiben erreichbar, verschwinden nach 30 Tagen aber aus dem Suchindex. */
+/** Fahrzeuge, die offline sind (Status „sold“), bleiben erreichbar, verschwinden nach 30 Tagen aber aus dem Suchindex. */
 export const isIndexable = (v: Vehicle, now = Date.now()) => v.status === 'available' || now - Date.parse(v.updatedAt) < 30 * DAY;
 
 export function similarTo(v: Vehicle, all: Vehicle[], n = 4) {

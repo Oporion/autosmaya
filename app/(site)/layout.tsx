@@ -6,6 +6,7 @@ import { JsonLd } from '@/components/site/JsonLd.tsx';
 import { WebMcp } from '@/components/site/WebMcp.tsx';
 import { AGENT_HINTS, business, SITE_URL } from '@/lib/business.ts';
 import { siteGraph } from '@/lib/jsonld.ts';
+import { zeitSkript } from '@/lib/zeit.ts';
 import './site.css';
 
 const archivo = localFont({ src: '../fonts/archivo.woff2', variable: '--schrift', weight: '400 800', display: 'swap', declarations: [{ prop: 'font-stretch', value: '100% 125%' }], fallback: ['Arial', 'sans-serif'] });
@@ -21,7 +22,8 @@ export const viewport: Viewport = { themeColor: '#ffffff', width: 'device-width'
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de" className={archivo.variable}>
+    <html lang="de" className={archivo.variable} data-zeit="tag" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: zeitSkript }} /></head>
       <body>
         <a className="sprung" href="#inhalt">Zum Inhalt</a>
         <Header /><main id="inhalt" tabIndex={-1}>{children}</main><Footer />

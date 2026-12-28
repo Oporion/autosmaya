@@ -24,7 +24,7 @@
 1. Nur gewünschte Konten sind freigegeben. Die Selbstregistrierung wird nicht gebraucht und kann aus bleiben.
 2. Zwei-Faktor-Anmeldung für das Supabase- und Vercel-Konto.
 3. Zugriffsregeln der bestehenden Tabellen und Speicher.
-4. Die laufende mobile.de-Funktion prüft, ob der Aufrufer angemeldet ist.
+4. Aufrufe der mobile.de-Funktion auf Verwaltung und Abgleich beschränken. Der stündliche Abgleich selbst weist sich mit einem Schlüssel aus dem Tresor der Datenbank aus.
 5. Sicherung vor dem Einspielen der Migration.
 
 `.env` liegt im Repository und enthält nur Projektadresse und öffentlichen Schlüssel. Beides steht ohnehin im Browser. Der Dienstschlüssel gehört ausschließlich in die Vercel-Einstellungen.
