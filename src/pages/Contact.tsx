@@ -1,7 +1,6 @@
 import { useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Phone, Mail, MapPin, Clock, Send, ArrowRight } from 'lucide-react';
-import toast from 'react-hot-toast';
 
 const Section = ({ children, className = '', delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) => {
   const ref = useRef(null);
@@ -16,17 +15,15 @@ const Section = ({ children, className = '', delay = 0 }: { children: React.Reac
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '', privacy: false });
-  const [sending, setSending] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  // Es gibt noch keinen Server für Anfragen. Statt eines vorgetäuschten Versands öffnet sich WhatsApp oder E-Mail mit fertigem Text.
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSending(true);
-    try {
-      await new Promise(r => setTimeout(r, 1500));
-      toast.success('Nachricht erfolgreich gesendet!');
-      setFormData({ name: '', email: '', phone: '', message: '', privacy: false });
-    } catch { toast.error('Fehler beim Senden.'); }
-    finally { setSending(false); }
+    const viaMail = ((e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null)?.value === 'mail';
+    const text = [formData.message, '', formData.name, formData.email, formData.phone].join('\n').trim();
+    window.location.href = viaMail
+      ? `mailto:kfzhandelsmaya@autosmaya.de?subject=${encodeURIComponent('Anfrage über die Website')}&body=${encodeURIComponent(text)}`
+      : `https://wa.me/4915153366666?text=${encodeURIComponent(text)}`;
   };
 
   const contactInfo = [
@@ -111,9 +108,15 @@ const Contact = () => {
                     Ich stimme der Verarbeitung meiner Daten gemäß der <a href="/legal#datenschutz" className="text-white/50 underline">Datenschutzerklärung</a> zu. *
                   </label>
                 </div>
-                <button type="submit" disabled={!formData.privacy || sending} className="btn-primary disabled:opacity-30 disabled:cursor-not-allowed">
-                  {sending ? 'Wird gesendet...' : 'Nachricht senden'} <Send className="w-4 h-4" />
-                </button>
+                <div className="flex flex-wrap gap-4">
+                  <button type="submit" value="whatsapp" disabled={!formData.privacy} className="btn-primary disabled:opacity-30 disabled:cursor-not-allowed">
+                    Mit WhatsApp senden <Send className="w-4 h-4" />
+                  </button>
+                  <button type="submit" value="mail" disabled={!formData.privacy} className="text-white text-sm underline px-2 py-3 disabled:opacity-30 disabled:cursor-not-allowed">
+                    Per E-Mail senden
+                  </button>
+                </div>
+                <p className="text-white/50 text-xs">Es öffnet sich WhatsApp oder Ihr E-Mail-Programm mit dem fertigen Text. Dort schicken Sie die Nachricht ab.</p>
               </form>
             </Section>
           </div>
