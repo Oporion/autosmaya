@@ -1,16 +1,5 @@
-/** @type {import('tailwindcss').Config} */
+/** Tailwind gilt nur für den Verwaltungsbereich (/admin). Die öffentliche Website nutzt app/(site)/site.css. */
 export default {
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
-  theme: {
-    extend: {
-      fontFamily: {
-        display: ['Outfit', 'sans-serif'],
-        body: ['Inter', 'sans-serif'],
-      },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-      },
-    },
-  },
-  plugins: [],
+  content: ['./app/(admin)/**/*.{ts,tsx}', './components/admin/**/*.{ts,tsx}'],
+  theme: { extend: { fontFamily: { display: ['var(--font-archivo)', 'sans-serif'], body: ['var(--font-archivo)', 'sans-serif'] } } },
 };
