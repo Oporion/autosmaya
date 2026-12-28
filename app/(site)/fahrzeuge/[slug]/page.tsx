@@ -52,6 +52,7 @@ export default async function Page({ params }: Props) {
         <section><h2>Daten</h2><Table rows={v.facts} /></section>
         <section><h2>Zustand</h2>{v.condition.length > 0 && <Table rows={v.condition} />}
           {!v.damaged && <p>Fragen Sie uns nach Vorschäden, Gebrauchsspuren und Unterlagen. Was wir zum Fahrzeug wissen, zeigen wir Ihnen vor dem Kauf.</p>}</section>
+        {v.defects.length > 0 && <section><h2>Bekannte Mängel und Gebrauchsspuren</h2><ul className="maengel">{v.defects.map((d) => <li key={d}>{d}</li>)}</ul></section>}
         {v.features.length > 0 && <section><h2>Ausstattung</h2><ul className="ausstattung">{v.features.map((f) => <li key={f}>{f}</li>)}</ul></section>}
         {v.description && <section><h2>Beschreibung</h2><div className="freitext">{v.description}</div></section>}
         {!sold && <section id="anfrage" className="anfrage"><div><h2>Anfrage zum {v.title}</h2><p>Probefahrt, Besichtigung oder eine Frage: Wir melden uns bei Ihnen.</p><p className="klein">Finanzierung ist über Partner möglich. <strong className="warnung">{CREDIT_WARNING}</strong></p></div>

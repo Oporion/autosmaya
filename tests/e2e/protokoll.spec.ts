@@ -9,13 +9,13 @@ test('HTML enthält Fahrzeugdaten ohne JavaScript, eigene Titel und Canonicals',
   const seen = new Set<string>();
   for (const p of ['/', '/fahrzeuge', SLK, '/fahrzeugankauf', '/service', '/kontakt', '/haeufige-fragen', '/impressum']) {
     const r = await request.get(p); expect(r.status()).toBe(200); const h = await r.text(); const title = h.match(/<title>(.*?)<\/title>/)![1]; expect(seen.has(title), title).toBe(false); seen.add(title);
-    expect(h).toContain(`<link rel="canonical" href="${BASE}${p === '/' ? '' : p}"`); expect(h).toContain('type="text/markdown"'); expect(r.headers()['vary']).toContain('Accept');
+    expect(h).toContain(`<link rel="canonical" href="${BASE}${p === '/' ? '' : p}"`); expect(h).toContain('type="text/markdown"');
   }
   const h = await (await request.get(SLK)).text(); for (const x of ['21.900 €', '78.400 km', 'Klimaautomatik']) expect(h).toContain(x);
 });
 test('Content Negotiation, .md-Adressen, ETag', async ({ request }) => {
   for (const p of ['/', '/fahrzeuge', SLK, '/kontakt', '/impressum']) {
-    const a = await request.get(p, { headers: md }); expect(a.headers()['content-type']).toBe('text/markdown; charset=utf-8'); expect(a.headers()['vary']).toContain('Accept'); expect(a.headers()['link']).toContain('rel="canonical"');
+    const a = await request.get(p, { headers: md }); expect(a.headers()['content-type']).toBe('text/markdown; charset=utf-8'); expect(a.headers()['vary']).toMatch(/(^|, *)Accept(,|$)/); expect(a.headers()['link']).toContain('rel="canonical"');
     const b = await request.get(p === '/' ? '/index.md' : `${p}.md`); expect(await b.text()).toBe(await a.text());
     expect((await request.get(p, { headers: { ...md, 'if-none-match': a.headers()['etag'] } })).status()).toBe(304);
     expect((await request.get(p, { headers: { accept: '*/*' } })).headers()['content-type']).toContain('text/html');

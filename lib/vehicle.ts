@@ -17,7 +17,7 @@ export type Vehicle = {
   fuel?: string; fuelKey?: FuelKey; gearbox?: string; gearboxKey?: GearboxKey;
   kw?: number; ps?: number; color?: string; taxNote: string;
   images: string[]; description: string; features: string[];
-  facts: Fact[]; condition: Fact[]; damaged: boolean;
+  facts: Fact[]; condition: Fact[]; defects: string[]; damaged: boolean;
   status: 'available' | 'sold'; createdAt: string; updatedAt: string;
 };
 export type FuelKey = 'benzin' | 'diesel' | 'hybrid' | 'elektro' | 'gas';
@@ -113,6 +113,7 @@ export function toVehicle(raw: RawCar): Vehicle {
       ['Garantie', cond.warranty === true && 'Vorhanden. Umfang und Bedingungen nennen wir auf Anfrage'],
       ['Außen', text(cond.exterior)], ['Innen', text(cond.interior)], ['Technik', text(cond.technique)], ['Reifen', text(cond.tires)],
     ]),
+    defects: typeof cond.defects === 'string' ? cond.defects.split('\n').map((d) => d.replace(/^[-•*]\s*/, '').trim()).filter(Boolean) : [],
     damaged, status: raw.status, createdAt: raw.created_at, updatedAt: raw.updated_at ?? raw.created_at,
   };
 }

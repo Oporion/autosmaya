@@ -52,6 +52,11 @@ test('Fahrzeugmodell erfindet nichts', () => {
   assert.equal(all.find((v) => v.model === '530d')!.damaged, true);
 });
 
+test('Mängel: eine Angabe pro Zeile, Aufzählungszeichen entfernt', () => {
+  assert.deepEqual(toVehicle({ ...(cars[0] as RawCar), condition: { defects: '- Kratzer hinten\n\nFelge angeschlagen ' } }).defects, ['Kratzer hinten', 'Felge angeschlagen']);
+  assert.deepEqual(all[0].defects, []);
+});
+
 test('Interne Spalten gelangen nicht ins öffentliche Modell', () => {
   const v = toVehicle({ ...(cars[0] as RawCar), purchase_price: 4711, internal_note: 'geheim' } as RawCar);
   assert.ok(!/4711|geheim/.test(JSON.stringify(v)));

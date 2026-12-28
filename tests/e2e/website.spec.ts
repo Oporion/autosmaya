@@ -31,8 +31,9 @@ test('Suche auf der Startseite führt zu passenden Fahrzeugen', async ({ page })
 
 test('Filter stehen in der URL und überstehen Neuladen und Zurück', async ({ page, isMobile }) => {
   await page.goto('/fahrzeuge'); if (isMobile) await page.getByRole('button', { name: 'Filter', exact: true }).click();
-  await page.getByLabel('Marke', { exact: true }).selectOption('BMW'); await expect(page).toHaveURL(/marke=BMW/);
-  if (isMobile) await page.getByRole('button', { name: /Filter/ }).first().click();
+  await page.getByLabel('Marke', { exact: true }).selectOption('BMW');
+  if (isMobile) { await page.getByLabel('Preis bis').selectOption('15000'); await page.getByRole('button', { name: 'Fahrzeuge anzeigen' }).click(); await expect(page.locator('#filter')).toBeHidden(); await expect(page).toHaveURL(/preis_bis=15000/); }
+  await expect(page).toHaveURL(/marke=BMW/);
   await page.reload(); await expect(page.locator('.karte h3')).toHaveText([/BMW/, /BMW/, /BMW/]);
   await page.locator('.karte-link').first().click(); await expect(page).toHaveURL(/\/fahrzeuge\/bmw/); await page.goBack(); await expect(page).toHaveURL(/marke=BMW/);
 });

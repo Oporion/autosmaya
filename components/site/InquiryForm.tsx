@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useId, useRef, useState } from 'react';
 import { business, whatsappUrl } from '@/lib/business.ts';
 import { currentSource, track } from '@/lib/client/track.ts';
-import { KINDS, MAX_PHOTOS, type Kind } from '@/lib/inquiry.ts';
+import { KINDS, MAX_PHOTOS, type Kind } from '@/lib/inquiry-kinds.ts';
 
 type Props = { kinds: Kind[]; vehicle?: { id: string; title: string }; defaults?: Record<string, string>; submit?: string };
 type State = { step: 'offen' | 'sendet' | 'fertig'; error?: string; fields: Record<string, string[] | undefined>; note?: string };

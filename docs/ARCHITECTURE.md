@@ -1,0 +1,40 @@
+# Architektur
+
+```
+mobile.de ──Import von Hand──▶ Verwaltung (/admin) ──▶ Supabase (Postgres, Dateien, Anmeldung)
+                                      │ nach dem Speichern: Zwischenspeicher leeren
+                                      ▼
+                              lib/stock.ts + lib/vehicle.ts   (eine Quelle, feste Spaltenliste)
+        ┌───────────────┬─────────────┼──────────────┬───────────────────┐
+      HTML          Markdown       JSON-LD        JSON-API      Suche für Agenten
+```
+
+| Ort | Aufgabe |
+|---|---|
+| `app/(site)` | öffentliche Seiten, eigenes CSS |
+| `app/(admin)` | Verwaltung mit Tailwind, eigenes Grundlayout, damit sich beides nicht beeinflusst |
+| `lib/business.ts` | Adresse, Telefon, Zeiten: **einzige** Stelle |
+| `lib/content.ts`, `lib/legal.ts` | Fragen, Leistungen, Rechtstexte |
+| `lib/vehicle.ts` | macht aus einer Datenbankzeile das öffentliche Fahrzeug; fehlende Werte bleiben leer |
+| `lib/search.ts` | Filter und Freitext für Website, API und Agenten |
+| `proxy.ts` | entscheidet zwischen HTML und Markdown |
+| `app/api/anfrage` | nimmt Anfragen an |
+
+## Entscheidungen
+
+- **Neubau der Oberfläche statt Reparatur:** Der wichtigste Mangel, fehlendes HTML vom Server, steckte im Grundgerüst. Datenbank, Verwaltung, Bilder und mobile.de-Anbindung blieben erhalten.
+- **Bestand höchstens fünf Minuten alt**, nach dem Speichern sofort aktuell.
+- **Datenbankausfall:** Die letzte gute Fassung bleibt sichtbar. Ist gar nichts zwischengespeichert, erscheint ein ehrlicher Hinweis mit Telefonnummer. Fahrzeugseiten melden dann einen Serverfehler und nie „gelöscht“. Beides getestet.
+- **Feste Spaltenliste:** Kommt später ein Einkaufspreis in die Tabelle, wird er nicht veröffentlicht.
+- **Anfragen schreibt nur der Server.** Ohne Dienstschlüssel oder bei einem Fehler zeigt das Formular WhatsApp und Telefon, nie einen falschen Erfolg.
+- **mobile.de:** bleibt der bestehende Import. Automatischer Abgleich ist möglich, sobald die laufende Funktion im Repository liegt. Fremde Inserate werden nicht ausgelesen.
+- **Erweiterbar:** API und OpenAPI-Beschreibung erlauben später CRM, weitere Portale oder einen MCP-Server, ohne die Website umzubauen.
+
+## Umgebungsvariablen
+
+| Name | Pflicht | Zweck |
+|---|---|---|
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | vorhanden | öffentlicher Datenzugriff |
+| `SUPABASE_SERVICE_ROLE_KEY` | **ja, für Formulare** | nur auf dem Server, nie ins Repository |
+| `NEXT_PUBLIC_SITE_URL` | nein | Standard `https://autosmaya.de` |
+| `RESEND_API_KEY`, `LEAD_EMAIL_FROM`, `LEAD_EMAIL_TO` | nein | E-Mail bei neuer Anfrage |

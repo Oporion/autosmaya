@@ -14,6 +14,8 @@ const csp = [
 
 const config: NextConfig = {
   poweredByHeader: false,
+  // Titel und Canonical immer im <head>, nie nachgestreamt: viele KI-Crawler führen kein JavaScript aus.
+  htmlLimitedBots: /.*/,
   distDir: process.env.NEXT_DIST_DIR ?? '.next',
   // Reicht die alten VITE_-Namen an den Browser weiter (nur Projekt-URL und öffentlicher anon-Schlüssel).
   env: {
@@ -37,6 +39,9 @@ const config: NextConfig = {
         { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
         ...(isLocal ? [] : [{ key: 'Strict-Transport-Security', value: 'max-age=63072000' }]),
       ] },
+      // HTML und Markdown teilen sich die Adresse. Der Next-Server überschreibt Vary beim Rendern; ob Vercel es setzt,
+      // nach dem Livegang prüfen. Richtig getrennt wird unabhängig davon in proxy.ts, vor dem Zwischenspeicher.
+      { source: '/((?!_next/|api/|admin|marke/|md/|\\.well-known/).*)', headers: [{ key: 'Vary', value: 'Accept' }] },
       { source: '/marke/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] },
     ];
   },

@@ -30,7 +30,7 @@ export default async function Page({ searchParams }: Props) {
     <div className="rand seite">
       <h1>Fahrzeuge</h1>
       {!stock.ok ? <Outage phone={business.mobile.display} mobileDe={business.mobileDeUrl} /> : <>
-        <FilterForm key={JSON.stringify(filters)} filters={filters} brands={brands} active={active.length} total={hits.length} />
+        <FilterForm key={JSON.stringify(filters)} filters={filters} brands={brands} active={active.length} />
         <div className="treffer"><p role="status"><strong>{hits.length === 1 ? '1 Fahrzeug' : `${hits.length} Fahrzeuge`}</strong>{ignored.length > 0 && <> Nicht als Kriterium erkannt: {ignored.join(', ')}.</>}</p>
           {active.length > 0 && <ul className="chips" aria-label="Aktive Filter">{active.map((a) => <li key={a.key}><Link href={`/fahrzeuge${toQuery(filters, a.key)}`} scroll={false}>{a.label}<X size={16} aria-hidden /><span className="unsichtbar"> entfernen</span></Link></li>)}<li><Link href="/fahrzeuge" scroll={false} className="alle">Alle zurücksetzen</Link></li></ul>}</div>
         {hits.length > 0 ? <><h2 className="unsichtbar">Gefundene Fahrzeuge</h2><VehicleGrid vehicles={hits} priority={2} /></> : (

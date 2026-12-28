@@ -12,7 +12,6 @@ export function proxy(req: NextRequest) {
     return NextResponse.rewrite(url);
   }
   const res = NextResponse.next();
-  res.headers.append('Vary', 'Accept');
   res.headers.append('Link', `<${markdownPathOf(path)}>; rel="alternate"; type="text/markdown"`);
   if (path === '/') res.headers.append('Link', '</.well-known/api-catalog>; rel="api-catalog"');
   return res;

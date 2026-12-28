@@ -1,11 +1,6 @@
 import * as z from 'zod';
 
-export const KINDS = {
-  frage: 'Frage zum Fahrzeug', probefahrt: 'Probefahrt', besichtigung: 'Besichtigung', rueckruf: 'Rückruf', finanzierung: 'Finanzierung',
-  inzahlungnahme: 'Inzahlungnahme', ankauf: 'Auto verkaufen', suchauftrag: 'Suchauftrag', allgemein: 'Allgemeine Anfrage',
-} as const;
-export type Kind = keyof typeof KINDS;
-export const MAX_PHOTOS = 8;
+import { KINDS, MAX_PHOTOS, type Kind } from './inquiry-kinds.ts';
 
 const str = (max: number) => z.string().trim().max(max, `Höchstens ${max} Zeichen`).optional().transform((v) => v || undefined);
 const phoneOk = (s: string) => /^[+\d][\d\s()/.-]{5,24}$/.test(s) && s.replace(/\D/g, '').length >= 6;

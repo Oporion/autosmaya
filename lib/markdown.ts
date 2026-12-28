@@ -41,6 +41,7 @@ export function vehicleMarkdown(v: Vehicle, all: Vehicle[]): string {
       v.status === 'available' && `- Steuer: ${v.taxNote}`, `- Fahrzeugnummer: ${v.id.slice(0, 8)}`, `- Letzte Änderung am Datensatz: ${formatDate(v.updatedAt)}`].filter(Boolean).join('\n'),
     `## Fahrzeugdaten\n\n${bullets(v.facts)}`,
     v.condition.length > 0 && `## Zustand\n\n${bullets(v.condition)}`,
+    v.defects.length > 0 && `## Bekannte Mängel und Gebrauchsspuren\n\n${v.defects.map((d) => `- ${esc(d)}`).join('\n')}`,
     v.features.length > 0 && `## Ausstattung\n\n${v.features.map((f) => `- ${esc(f)}`).join('\n')}`,
     v.description && `## Beschreibung (Freitext aus dem Inserat)\n\n${v.description.split(/\n+/).filter(Boolean).map((l) => `> ${esc(l)}`).join('\n>\n')}`,
     `## Fragen und Antworten\n\n${vehicleFaq(v).map((f) => `### ${f.question}\n\n${esc(f.answer)}`).join('\n\n')}`,

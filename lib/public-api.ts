@@ -5,7 +5,7 @@ export const publicVehicle = (v: Vehicle) => ({
   id: v.id.slice(0, 8), url: `${SITE_URL}${v.path}`, title: v.title, brand: v.brand, model: v.model, availability: v.status,
   price: { amount: v.price, currency: 'EUR', tax: v.taxNote }, firstRegistrationYear: v.year, mileageKm: v.mileage,
   fuel: v.fuel ?? null, gearbox: v.gearbox ?? null, powerKw: v.kw ?? null, powerPs: v.ps ?? null, color: v.color ?? null,
-  accidentVehicle: v.damaged ? true : null, features: v.features, facts: v.facts, condition: v.condition, images: v.images, updatedAt: v.updatedAt,
+  accidentVehicle: v.damaged ? true : null, features: v.features, facts: v.facts, condition: v.condition, defects: v.defects, images: v.images, updatedAt: v.updatedAt,
 });
 
 const query = (name: string, type: string, description: string, extra = {}) => ({ name, in: 'query', required: false, description, schema: { type, ...extra } });

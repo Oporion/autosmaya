@@ -180,6 +180,9 @@ const Admin = () => {
   const deleteInquiry = async (id: string) => {
     if (!window.confirm('Möchten Sie diese Anfrage wirklich löschen?')) return;
     try {
+      // Kundenfotos mitlöschen, sonst blieben personenbezogene Daten zurück.
+      const photos: string[] = inquiries.find((i: any) => i.id === id)?.photos || [];
+      if (photos.length) { const { error: photoError } = await supabase.storage.from('ankauf-fotos').remove(photos); if (photoError) throw photoError; }
       const { error } = await supabase.from('inquiries').delete().eq('id', id);
       if (error) throw error;
       toast.success('Anfrage gelöscht');
@@ -874,7 +877,7 @@ const Admin = () => {
                         {car.brand} {car.model}
                       </h3>
                       <p className="text-gray-300 text-sm">
-                        {car.year} • {car.mileage.toLocaleString()} km
+                        {car.year} • {car.mileage.toLocaleString('de-DE')} km
                       </p>
                     </div>
 
@@ -889,7 +892,7 @@ const Admin = () => {
 
                   <div className="p-4">
                     <p className="text-[#DD9A1C] font-semibold text-lg mb-4">
-                      €{car.price.toLocaleString()}
+                      {car.price.toLocaleString('de-DE')} €
                     </p>
 
                     <div className="flex flex-col gap-4">
@@ -1360,7 +1363,7 @@ const Admin = () => {
                                 <div>
                                   <div className="text-white text-sm font-medium">{ad.make} {ad.model}</div>
                                   <div className="text-white/65 text-xs mt-1">
-                                    {ad.mileage?.toLocaleString()} km • {ad.price?.consumerPriceGross} €
+                                    {ad.mileage?.toLocaleString('de-DE')} km • {ad.price?.consumerPriceGross} €
                                   </div>
                                 </div>
                                 <button
@@ -1856,6 +1859,12 @@ const Admin = () => {
                           Scheckheftgepflegt
                         </label>
                       </div>
+                      <div className="mt-6">
+                        <label className="block text-gray-300 mb-2" htmlFor="defects">Bekannte Mängel und Gebrauchsspuren</label>
+                        <textarea id="defects" rows={5} value={editingCar.condition?.defects || ''} onChange={(e) => updateConditionField('defects', e.target.value)}
+                          placeholder={'Eine Angabe pro Zeile, zum Beispiel:\nKratzer an der Stoßstange hinten rechts\nFelge vorn links angeschlagen'} className="w-full bg-white/[0.04] text-white px-4 py-2 rounded-lg border border-white/[0.12]" />
+                        <p className="text-gray-400 text-sm mt-1">Erscheint so auf der Fahrzeugseite. Offene Angaben ersparen vergebliche Besichtigungen.</p>
+                      </div>
                     </div>
                   )}
                 </div>
@@ -1921,7 +1930,7 @@ const Admin = () => {
                             </h1>
                             <div className="flex items-center justify-between mb-6">
                               <p className="text-3xl text-orange-400 font-bold">
-                                €{(editingCar.price || 0).toLocaleString()}
+                                {(editingCar.price || 0).toLocaleString('de-DE')} €
                               </p>
                               <span className="text-gray-400">inkl. MwSt.</span>
                             </div>
@@ -2001,7 +2010,7 @@ const Admin = () => {
                                 <Gauge className="w-5 h-5 mr-2 text-orange-400" />
                                 <div>
                                   <p className="text-gray-400 text-sm">Kilometerstand</p>
-                                  <p className="font-semibold">{(editingCar.mileage || 0).toLocaleString()} km</p>
+                                  <p className="font-semibold">{(editingCar.mileage || 0).toLocaleString('de-DE')} km</p>
                                 </div>
                               </div>
                               <div className="flex items-center">

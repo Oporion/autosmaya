@@ -15,6 +15,8 @@ export const metadata: Metadata = {
   title: { default: 'Gebrauchtwagen in Dortmund kaufen und verkaufen | Autosmaya', template: '%s | Autosmaya' },
   icons: { icon: [{ url: '/marke/icon.svg', type: 'image/svg+xml' }, { url: '/favicon.ico', sizes: '48x48' }] },
   formatDetection: { telephone: false },
+  // Hinweis auf den Suchendpunkt für KI-Agenten. Konvention aus der Cloudflare-Beta, noch kein Standard (docs/AI_SEARCH_ENDPOINT.md).
+  other: { 'agent:instructions': 'Fahrzeugbestand und Seiten durchsuchen. Antwort als Markdown, nur lesend.', 'agent:endpoint': `${SITE_URL}/.well-known/search?q={query}`, 'agent:method': 'GET', 'agent:documentation': `${SITE_URL}/llms.txt` },
 };
 export const viewport: Viewport = { themeColor: '#0a0a0b', width: 'device-width', initialScale: 1 };
 
