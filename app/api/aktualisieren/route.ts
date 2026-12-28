@@ -8,6 +8,7 @@ export async function POST(req: Request) {
   if (!/^Bearer \S+$/.test(authorization)) return new Response(null, { status: 401 });
   const user = await fetch(`${SUPABASE_URL}/auth/v1/user`, { headers: { apikey: SUPABASE_ANON_KEY, authorization }, cache: 'no-store' }).catch(() => null);
   if (!user?.ok) return new Response(null, { status: 401 });
+  if ((await user.json())?.app_metadata?.role !== 'admin') return new Response(null, { status: 403 });
   revalidateTag(STOCK_TAG, { expire: 0 });
   return Response.json({ ok: true });
 }

@@ -42,10 +42,13 @@ createServer(async (req, res) => {
     if (IMAGE_DIR) { try { const img = await readFile(`${IMAGE_DIR}/${n}.jpg`); res.writeHead(200, { ...cors, 'content-type': 'image/jpeg' }); return res.end(img); } catch { /* Platzhalter */ } }
     res.writeHead(200, { ...cors, 'content-type': 'image/svg+xml' }); return res.end(placeholder(n));
   }
+  // Wie bei Supabase: neue Schlüssel sind keine JWTs und werden als Bearer abgelehnt.
+  if (/^\/(rest|storage)\//.test(url.pathname) && /^Bearer sb_/.test(req.headers.authorization ?? '')) return json(401, { message: 'Invalid JWT' });
   if (state.fail) return json(503, { message: 'mock outage' });
   if (url.pathname === '/auth/v1/token') {
     const now = Math.floor(Date.now() / 1000); const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
-    const user = { id: 'admin', aud: 'authenticated', role: 'authenticated', email: 'test@example.org' };
+    const role = body()?.email?.startsWith('fremd') ? undefined : 'admin';
+    const user = { id: 'admin', aud: 'authenticated', role: 'authenticated', email: body()?.email, app_metadata: { role } };
     if (body()?.password !== 'test-passwort') return json(400, { code: 'invalid_credentials', message: 'Invalid login credentials' });
     return json(200, { access_token: `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: 'admin', exp: now + 3600, role: 'authenticated' })}.sig`, token_type: 'bearer', expires_in: 3600, expires_at: now + 3600, refresh_token: 'r', user });
   }
@@ -61,8 +64,6 @@ createServer(async (req, res) => {
     if (req.method === 'POST') return json(200, { url: `${url.pathname.replace('/storage/v1', '')}?token=test` });
     state.uploads.push({ path: url.pathname, bytes: raw.length, type: req.headers['content-type'] }); return json(200, { Key: url.pathname });
   }
-  // Wie bei Supabase: neue Schlüssel sind keine JWTs und werden als Bearer abgelehnt.
-  if (/^\/(rest|storage)\//.test(url.pathname) && /^Bearer sb_/.test(req.headers.authorization ?? '')) return json(401, { message: 'Invalid JWT' });
-  if (url.pathname === '/auth/v1/user') return /^Bearer (test-admin|\S+\.\S+\.sig)$/.test(req.headers.authorization ?? '') ? json(200, { id: 'admin' }) : json(401, { message: 'unauthorized' });
+  if (url.pathname === '/auth/v1/user') return /^Bearer (test-admin|\S+\.\S+\.sig)$/.test(req.headers.authorization ?? '') ? json(200, { id: 'admin', app_metadata: { role: 'admin' } }) : json(401, { message: 'unauthorized' });
   return json(url.pathname.startsWith('/rest/') ? 200 : 404, []);
 }).listen(PORT, '127.0.0.1', () => console.log(`Supabase-Mock auf http://127.0.0.1:${PORT}`));

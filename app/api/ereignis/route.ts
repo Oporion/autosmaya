@@ -1,6 +1,5 @@
 import * as z from 'zod';
 import { db } from '@/lib/db.ts';
-import { SERVICE_KEY } from '@/lib/env.ts';
 import { EVENTS } from '@/lib/events.ts';
 import { limited, sameOrigin } from '@/lib/guard.ts';
 
@@ -12,7 +11,6 @@ export async function POST(req: Request) {
   if (limited(req, 'ereignis', 120, 60_000)) return empty(429);
   const parsed = schema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return empty(400);
-  if (!SERVICE_KEY) return empty();
   try {
     const { name, fahrzeug, quelle } = parsed.data;
     const res = await db('/rest/v1/rpc/track_event', { body: { p_name: name, p_car: fahrzeug ?? '', p_source: quelle } });

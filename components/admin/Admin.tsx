@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { refreshWebsite, supabase } from '@/lib/client/supabase.ts';
+import { isAdmin, refreshWebsite, supabase } from '@/lib/client/supabase.ts';
 import Analytics from './Analytics.tsx';
 import InquiryExtras from './InquiryExtras.tsx';
 import {
@@ -95,7 +95,7 @@ const Admin = () => {
   useEffect(() => {
     // Ohne Anmeldung keine Verwaltung. Die Daten selbst schützt zusätzlich die Datenbank (RLS).
     supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session) fetchCars();
+      if (isAdmin(session?.user)) fetchCars();
       else router.replace('/admin/login');
     });
   }, []);

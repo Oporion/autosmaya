@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter } from 'next/navigation';
-import { supabase } from '@/lib/client/supabase.ts';
+import { isAdmin, supabase } from '@/lib/client/supabase.ts';
 import { Lock, Mail, AlertTriangle, ArrowRight } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -16,7 +16,7 @@ const AdminLogin = () => {
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session) router.push('/admin');
+      if (isAdmin(session?.user)) router.push('/admin');
     });
   }, [router]);
 
@@ -25,8 +25,9 @@ const AdminLogin = () => {
     setLoading(true);
     setError(null);
     try {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
+      if (!isAdmin(data.user)) { await supabase.auth.signOut(); setError('Dieses Konto ist für die Verwaltung nicht freigegeben.'); return; }
       router.push('/admin');
       toast.success('Erfolgreich angemeldet');
     } catch (error: any) {

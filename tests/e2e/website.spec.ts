@@ -105,6 +105,8 @@ test('Keine Verbindungen zu fremden Servern', async ({ page }) => {
 test('Verwaltung: Schutz, Anmeldung, Anfrage bearbeiten, Auswertung', async ({ page, isMobile }) => {
   test.skip(isMobile); await page.goto('/admin'); await expect(page).toHaveURL('/admin/login');
   await fetch(`${MOCK}/rest/v1/inquiries`, { method: 'POST', body: JSON.stringify({ name: 'Admin-Test', phone: '0151 1234567', subject: 'Probefahrt', message: 'Text', photos: [], outcome: null }) });
+  await page.locator('input[type=email]').fill('fremd@example.org'); await page.locator('input[type=password]').fill('test-passwort'); await page.locator('button[type=submit]').click();
+  await expect(page.getByText('nicht freigegeben')).toBeVisible(); await expect(page).toHaveURL('/admin/login');
   await page.locator('input[type=email]').fill('test@example.org'); await page.locator('input[type=password]').fill('test-passwort'); await page.locator('button[type=submit]').click();
   await expect(page).toHaveURL('/admin'); await expect(page.getByText('BMW 320i Coupé').first()).toBeVisible(); await page.getByRole('button', { name: 'Anfragen' }).click(); await page.getByText('Admin-Test').click();
   await expect(page.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('href', 'https://wa.me/491511234567'); await page.getByLabel('Was ist daraus geworden?').selectOption('termin');
