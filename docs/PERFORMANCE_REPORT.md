@@ -2,6 +2,8 @@
 
 Lighthouse 13.9.1, Handy-Einstellung, 28.12.2026, je ein Lauf, neue Startseite vier Läufe, davon der mittlere Wert. Beide Fassungen lokal, gleiche Testdaten, fremde Server gesperrt. **Laborwerte, keine Werte echter Besucher.** Die alte Seite lud im Betrieb zusätzlich Schrift, Karte und Fotos von fremden Servern, die hier fehlen.
 
+**Tag- und Nachtansicht, echter Bestand, je ein Lauf:** Startseite 97, Liste 100, Fahrzeugseite 97. Barrierefreiheit, Best Practices und SEO überall 100. LCP 2,4 s, 1,4 s und 2,4 s, CLS überall 0. Die Tabelle zeigt die frühere Fassung mit Testdaten.
+
 | | Startseite vorher | nachher | Liste vorher | nachher | Fahrzeug vorher | nachher |
 |---|---|---|---|---|---|---|
 | Performance | 66 | **99** | 71 | **100** | 73 | **97** |
